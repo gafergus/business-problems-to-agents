@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from b2a.directory_maker import create_project_directory
+from b2a.evals_maker import create_eval_suite
 from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_agent_harness
 from b2a.memory_store import LongTermMemoryStore
 from b2a.web_app import app
@@ -31,7 +35,31 @@ def test_architecture_recommendations() -> None:
 def test_agent_harnesses_complete() -> None:
     res = validate_agent_harness(Path("."))
     assert res["all_passed"] is True
-    assert res["passed"] == res["total"] == 19
+    assert res["passed"] == res["total"] == 21
+
+
+def test_directory_maker_and_evals_maker_end_to_end(tmp_path: Path) -> None:
+    proj_dir = tmp_path / "claims-triage"
+    dir_rep = create_project_directory("claims-triage", proj_dir, pattern="bounded-agentic")
+    assert dir_rep["files_created"] >= 14
+    assert (proj_dir / "GEMINI.md").exists()
+    assert (proj_dir / "CLAUDE.md").exists()
+    assert (proj_dir / "AGENTS.md").exists()
+
+    ev_rep = create_eval_suite("claims-triage", proj_dir, min_accuracy=0.95)
+    assert ev_rep["files_created"] >= 7
+    assert (proj_dir / "config/targets.json").exists()
+    assert (proj_dir / "evals/suites/holdout_seal.sha256").exists()
+
+    # Execute generated evals/runner.py directly
+    proc = subprocess.run(
+        [sys.executable, "evals/runner.py", "--mode", "eval-check"],
+        cwd=proj_dir,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "Holdout Seal Valid: True" in proc.stdout
 
 
 def test_long_term_memory_and_web_ui(tmp_path: Path) -> None:

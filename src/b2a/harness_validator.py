@@ -65,6 +65,8 @@ def validate_agent_harness(repo_root: Path) -> dict[str, Any]:
         "antigravity_skill_triage": (repo_root / "harnesses/antigravity/.agent/skills/architecture-triage/SKILL.md").exists(),
         "antigravity_skill_prod": (repo_root / "harnesses/antigravity/.agent/skills/production-change-control/SKILL.md").exists(),
         "antigravity_skill_memory": (repo_root / "harnesses/antigravity/.agent/skills/long-term-memory-ops/SKILL.md").exists(),
+        "antigravity_skill_dir_maker": (repo_root / "harnesses/antigravity/.agent/skills/directory-maker/SKILL.md").exists(),
+        "antigravity_skill_evals_maker": (repo_root / "harnesses/antigravity/.agent/skills/evals-maker/SKILL.md").exists(),
         "antigravity_hook_gate": (repo_root / "harnesses/antigravity/.agent/hooks/pre_commit_eval_gate.sh").exists(),
         "antigravity_hook_pii": (repo_root / "harnesses/antigravity/.agent/hooks/pii_log_scanner_hook.py").exists(),
         "antigravity_mcp": (repo_root / "harnesses/antigravity/mcp_config.json").exists(),

@@ -71,6 +71,7 @@ See [`harnesses/COMPARISON.md`](harnesses/COMPARISON.md) for the full side-by-si
 1. **[01 — Business Problem to Architecture](docs/01-business-problem-to-architecture.md)** — Deterministic vs. Offline LLM Compiler vs. Bounded Agentic decision framework.
 2. **[02 — Experimental Eval Playbook](docs/02-experimental-eval-playbook.md)** — Pre-registered targets, 4 suites, McNemar baselines, zero-model replay, 84-case safety ablation, `pass^k`, and hash-chained audit trails.
 3. **[03 — Progressive Improvement Cookbook (`v0` → `v3`)](docs/03-progressive-improvement-cookbook.md)** — One-change-at-a-time shipping guide.
+4. **[04 — The Directory Maker & The Evals Maker](docs/04-directory-and-evals-makers.md)** — One-command generators (`b2a.directory_maker` & `b2a.evals_maker`) + skills that stamp out a governed repo and a SHA-256 sealed 4-suite eval harness for any new project.
 
 ---
 
