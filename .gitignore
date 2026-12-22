@@ -4,6 +4,8 @@ __pycache__/
 dist/
 build/
 .venv/
+runs/
+*.sqlite
 .ipynb_checkpoints/
 .DS_Store
 .pytest_cache/

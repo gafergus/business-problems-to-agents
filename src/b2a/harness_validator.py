@@ -59,14 +59,24 @@ def recommend_architecture(profile: ProblemProfile) -> dict[str, Any]:
 def validate_boss_harness(repo_root: Path) -> dict[str, Any]:
     """Verify presence of Antigravity, Claude Code, and Codex boss-optimized harness files."""
     checks = {
+        "gemini_md": (repo_root / "harnesses/gemini/GEMINI.md").exists(),
         "antigravity_rules": (repo_root / "harnesses/antigravity/.agent/rules/eval-first-engineering.md").exists(),
-        "antigravity_skill": (repo_root / "harnesses/antigravity/.agent/skills/progressive-eval-workflow/SKILL.md").exists(),
+        "antigravity_skill_eval": (repo_root / "harnesses/antigravity/.agent/skills/progressive-eval-workflow/SKILL.md").exists(),
+        "antigravity_skill_triage": (repo_root / "harnesses/antigravity/.agent/skills/architecture-triage/SKILL.md").exists(),
+        "antigravity_skill_prod": (repo_root / "harnesses/antigravity/.agent/skills/production-change-control/SKILL.md").exists(),
+        "antigravity_skill_memory": (repo_root / "harnesses/antigravity/.agent/skills/long-term-memory-ops/SKILL.md").exists(),
+        "antigravity_hook_gate": (repo_root / "harnesses/antigravity/.agent/hooks/pre_commit_eval_gate.sh").exists(),
+        "antigravity_hook_pii": (repo_root / "harnesses/antigravity/.agent/hooks/pii_log_scanner_hook.py").exists(),
         "antigravity_mcp": (repo_root / "harnesses/antigravity/mcp_config.json").exists(),
         "claude_code_md": (repo_root / "harnesses/claude-code/CLAUDE.md").exists(),
         "claude_code_hooks": (repo_root / "harnesses/claude-code/.claude/settings.json").exists(),
         "claude_code_command": (repo_root / "harnesses/claude-code/.claude/commands/run-eval-gate.md").exists(),
         "codex_agents_md": (repo_root / "harnesses/codex/AGENTS.md").exists(),
         "codex_verify_script": (repo_root / "harnesses/codex/codex_verify.sh").exists(),
+        "shared_mcp_catalog": (repo_root / "harnesses/shared/USEFUL_MCP_SERVERS.md").exists(),
+        "shared_long_term_storage": (repo_root / "harnesses/shared/LONG_TERM_STORAGE.md").exists(),
+        "shared_subagent_roles": (repo_root / "harnesses/shared/SUBAGENT_ROLES.md").exists(),
+        "shared_prod_checklist": (repo_root / "harnesses/shared/PRODUCTION_CHANGE_CHECKLIST.md").exists(),
         "comparison_matrix": (repo_root / "harnesses/COMPARISON.md").exists(),
     }
     passed = sum(1 for v in checks.values() if v)

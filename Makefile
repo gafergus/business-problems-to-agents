@@ -1,4 +1,4 @@
-.PHONY: test validate-harnesses demo-triage
+.PHONY: test validate-harnesses demo-triage serve-web
 
 PYTHON ?= .venv/bin/python
 
@@ -10,3 +10,6 @@ validate-harnesses:
 
 demo-triage:
 	$(PYTHON) -m b2a.harness_validator --demo-architecture-score
+
+serve-web:
+	$(PYTHON) -m uvicorn b2a.web_app:app --host 127.0.0.1 --port 8002

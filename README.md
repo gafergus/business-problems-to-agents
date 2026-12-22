@@ -9,11 +9,19 @@
 
 ---
 
-## Live Usage Demo
+## Live Usage Demos
 
-![Business Problems to Agents Live Demo](assets/demo.gif)
+### 1. Interactive Web Studio (`make serve-web` → `http://127.0.0.1:8002`)
 
-> Full HD recording: [`assets/demo.mp4`](assets/demo.mp4)
+![Business Problems to Agents Web Interface Demo](assets/web_demo.gif)
+
+> Full HD Web UI recording: [`assets/web_demo.mp4`](assets/web_demo.mp4)
+
+### 2. CLI Architecture Scorer & 19-Check Harness Validator (`make demo-triage && make validate-harnesses`)
+
+![Business Problems to Agents CLI Demo](assets/demo.gif)
+
+> Full HD CLI recording: [`assets/demo.mp4`](assets/demo.mp4)
 
 ---
 
@@ -36,9 +44,10 @@ Encode eval-first engineering, sealed hold-outs, replay verification, and safety
 
 | Agent | Included Harness Files | Key Guardrails |
 | :--- | :--- | :--- |
-| **Google Antigravity** | [`harnesses/antigravity/.agent/rules/eval-first-engineering.md`](harnesses/antigravity/.agent/rules/eval-first-engineering.md)<br>[`harnesses/antigravity/.agent/skills/progressive-eval-workflow/SKILL.md`](harnesses/antigravity/.agent/skills/progressive-eval-workflow/SKILL.md)<br>[`harnesses/antigravity/mcp_config.json`](harnesses/antigravity/mcp_config.json) | Always-on eval rules, progressive workflow skill, MCP wiring to ER & Procurement servers |
+| **Gemini CLI / Antigravity** | [`harnesses/gemini/GEMINI.md`](harnesses/gemini/GEMINI.md)<br>[`harnesses/antigravity/.agent/rules/eval-first-engineering.md`](harnesses/antigravity/.agent/rules/eval-first-engineering.md)<br>4 Skills (`progressive-eval-workflow`, `architecture-triage`, `production-change-control`, `long-term-memory-ops`)<br>2 Hooks (`pre_commit_eval_gate.sh`, `pii_log_scanner_hook.py`) | Always-on eval rules, skills, PII/eval hooks, MCP wiring |
 | **Claude Code** | [`harnesses/claude-code/CLAUDE.md`](harnesses/claude-code/CLAUDE.md)<br>[`harnesses/claude-code/.claude/settings.json`](harnesses/claude-code/.claude/settings.json)<br>[`harnesses/claude-code/.claude/commands/run-eval-gate.md`](harnesses/claude-code/.claude/commands/run-eval-gate.md) | Sealed hold-out read-deny permissions, `PreToolUse` bash guard, `Stop` hook running `make test && make eval-check` |
 | **OpenAI Codex** | [`harnesses/codex/AGENTS.md`](harnesses/codex/AGENTS.md)<br>[`harnesses/codex/codex_verify.sh`](harnesses/codex/codex_verify.sh) | Strict `AGENTS.md` operating rules + deterministic exit-0 verification script |
+| **Shared Sub-Files & Storage** | [`harnesses/shared/USEFUL_MCP_SERVERS.md`](harnesses/shared/USEFUL_MCP_SERVERS.md) + [`mcp_catalog.json`](harnesses/shared/mcp_catalog.json)<br>[`harnesses/shared/LONG_TERM_STORAGE.md`](harnesses/shared/LONG_TERM_STORAGE.md) + [`src/b2a/memory_store.py`](src/b2a/memory_store.py)<br>[`harnesses/shared/SUBAGENT_ROLES.md`](harnesses/shared/SUBAGENT_ROLES.md) · [`PRODUCTION_CHANGE_CHECKLIST.md`](harnesses/shared/PRODUCTION_CHANGE_CHECKLIST.md) | Curated general-purpose MCP servers, SQLite FTS5 / `pgvector` long-term memory, subagent contracts |
 
 See [`harnesses/COMPARISON.md`](harnesses/COMPARISON.md) for the full side-by-side mapping.
 

@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
 from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_boss_harness
+from b2a.memory_store import LongTermMemoryStore
+from b2a.web_app import app
 
 
 def test_architecture_recommendations() -> None:
@@ -27,4 +31,20 @@ def test_architecture_recommendations() -> None:
 def test_boss_harnesses_complete() -> None:
     res = validate_boss_harness(Path("."))
     assert res["all_passed"] is True
-    assert res["passed"] == res["total"]
+    assert res["passed"] == res["total"] == 19
+
+
+def test_long_term_memory_and_web_ui(tmp_path: Path) -> None:
+    mem = LongTermMemoryStore(tmp_path / "mem.sqlite")
+    saved = mem.remember("V-1", "Blocked BEC wire to ACCT-99887766 for Summit Medical.", ["bec"])
+    assert "[BANK_REDACTED]" in saved["content"]
+    hits = mem.recall("Summit")
+    assert len(hits) == 1
+
+    client = TestClient(app)
+    ui = client.get("/")
+    assert ui.status_code == 200
+    assert "Architecture &amp; Boss-Harness Studio" in ui.text
+    h = client.get("/api/harnesses")
+    assert h.status_code == 200
+    assert h.json()["validation"]["all_passed"] is True

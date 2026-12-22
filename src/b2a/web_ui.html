@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Problems to Agents — Architecture & Boss-Harness Studio</title>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --card: #1e293b; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #34d399; --sky: #38bdf8; --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font-size: 20px; }
+    .badge { background: rgba(52,211,153,0.16); color: var(--accent); border: 1px solid rgba(52,211,153,0.4); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .container { max-width: 1260px; margin: 22px auto; padding: 0 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .panel h2 { margin: 0 0 12px; font-size: 16px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 6px; font-size: 13px; margin-bottom: 10px; }
+    button { background: var(--accent); color: #0b1120; border: none; padding: 8px 14px; border-radius: 7px; font-weight: 700; cursor: pointer; font-size: 12px; }
+    button.sec { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    pre { background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 12px; overflow-x: auto; color: #cbd5e1; max-height: 300px; white-space: pre-wrap; }
+    .pattern { font-size: 15px; font-weight: 800; color: var(--amber); margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Business Problems to Agents — Architecture &amp; Boss-Harness Studio</h1>
+      <div style="font-size:12px;color:#94a3b8;margin-top:3px;">Antigravity (GEMINI.md + Skills + Hooks) · Claude Code (CLAUDE.md) · Codex (AGENTS.md) · Long-Term Storage · MCP Catalog</div>
+    </div>
+    <span class="badge" id="val-badge">HARNESSES VALIDATED</span>
+  </header>
+
+  <div class="container">
+    <div class="grid-2">
+      <div class="panel">
+        <h2>1. Business Problem → Architecture Decision Scorer</h2>
+        <div class="btn-row">
+          <button class="sec" onclick="preset('er')">100M+ Healthcare ER</button>
+          <button class="sec" onclick="preset('proc')">B2B Procurement Triage</button>
+          <button class="sec" onclick="preset('csv')">Simple CSV Transform</button>
+        </div>
+        <label>Business Problem Name</label><input id="p-name" value="B2B Procurement & BEC Invoice Triage" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label>Records / Day</label><input id="p-vol" type="number" value="2500" /></div>
+          <div><label>Latency Budget (ms)</label><input id="p-lat" type="number" value="3000" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label>Ambiguity</label><select id="p-amb"><option value="high" selected>high</option><option value="medium">medium</option><option value="low">low</option></select></div>
+          <div><label>Multi-Tool Investigation?</label><select id="p-tools"><option value="true" selected>Yes</option><option value="false">No</option></select></div>
+        </div>
+        <button onclick="scoreProblem()">Recommend Architecture &amp; Guardrails</button>
+        <div id="score-out" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Boss-Optimized Harness Browser (GEMINI.md · CLAUDE.md · AGENTS.md)</h2>
+        <div style="display:flex;gap:10px;margin-bottom:10px;">
+          <select id="harness-select" onchange="loadHarnessFile()"></select>
+        </div>
+        <pre id="harness-content">Loading harness files...</pre>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>3. Long-Term Episodic Memory Store (SQLite + FTS5 with Auto PII Redaction)</h2>
+      <div class="grid-2">
+        <div>
+          <label>Entity ID</label><input id="m-ent" value="VENDOR-902" />
+          <label>Memory Content (try adding ACCT-12345678 to test redaction)</label>
+          <input id="m-text" value="Analyst confirmed ACCT-12345678 bank drift was fraudulent BEC attempt." />
+          <button onclick="saveMemory()">Store Redacted Memory</button>
+        </div>
+        <div>
+          <label>Search Long-Term Memory (FTS5 BM25)</label>
+          <div style="display:flex;gap:8px;">
+            <input id="m-q" value="sanctions OR healthcare OR BEC" />
+            <button class="sec" onclick="searchMemory()" style="height:35px;">Recall</button>
+          </div>
+          <pre id="mem-results" style="max-height:160px;"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function preset(k) {
+      if (k === 'er') {
+        document.getElementById('p-name').value = 'Healthcare Patient EMPI (100M+ records)';
+        document.getElementById('p-vol').value = 15000000; document.getElementById('p-lat').value = 15;
+        document.getElementById('p-amb').value = 'medium'; document.getElementById('p-tools').value = 'false';
+      } else if (k === 'proc') {
+        document.getElementById('p-name').value = 'B2B Procurement & BEC Invoice Triage';
+        document.getElementById('p-vol').value = 2500; document.getElementById('p-lat').value = 3000;
+        document.getElementById('p-amb').value = 'high'; document.getElementById('p-tools').value = 'true';
+      } else {
+        document.getElementById('p-name').value = 'Internal CSV Currency Conversion';
+        document.getElementById('p-vol').value = 500; document.getElementById('p-lat').value = 10;
+        document.getElementById('p-amb').value = 'low'; document.getElementById('p-tools').value = 'false';
+      }
+      scoreProblem();
+    }
+
+    async function scoreProblem() {
+      const payload = {
+        name: document.getElementById('p-name').value,
+        records_per_day: Number(document.getElementById('p-vol').value),
+        latency_budget_ms: Number(document.getElementById('p-lat').value),
+        ambiguity_level: document.getElementById('p-amb').value,
+        requires_multi_tool_investigation: document.getElementById('p-tools').value === 'true',
+      };
+      const r = await (await fetch('/api/score-problem', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+      })).json();
+      document.getElementById('score-out').innerHTML = `
+        <div class="pattern">${r.recommended_pattern}</div>
+        <div style="font-size:13px;color:#cbd5e1;margin-bottom:8px;">${r.rationale}</div>
+        <div style="font-size:12px;color:#94a3b8;">Required Guardrails: <code>${r.required_guardrails.join(' · ')}</code></div>
+      `;
+    }
+
+    async function initHarnesses() {
+      const data = await (await fetch('/api/harnesses')).json();
+      document.getElementById('val-badge').textContent = `HARNESSES VALIDATED (${data.validation.passed}/${data.validation.total})`;
+      const sel = document.getElementById('harness-select');
+      sel.innerHTML = data.files.map(f => `<option value="${f}">${f}</option>`).join('');
+      await loadHarnessFile();
+    }
+
+    async function loadHarnessFile() {
+      const name = document.getElementById('harness-select').value;
+      const d = await (await fetch('/api/harness-file?name=' + encodeURIComponent(name))).json();
+      document.getElementById('harness-content').textContent = d.content;
+    }
+
+    async function saveMemory() {
+      await fetch('/api/memory/remember', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ entity_id: document.getElementById('m-ent').value, content: document.getElementById('m-text').value, tags: ['bec', 'analyst'] })
+      });
+      await searchMemory();
+    }
+
+    async function searchMemory() {
+      const q = document.getElementById('m-q').value;
+      const d = await (await fetch('/api/memory/recall?q=' + encodeURIComponent(q))).json();
+      document.getElementById('mem-results').textContent = JSON.stringify(d.results, null, 2);
+    }
+
+    scoreProblem();
+    initHarnesses();
+    searchMemory();
+  </script>
+</body>
+</html>
