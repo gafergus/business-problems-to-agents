@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_boss_harness
+from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_agent_harness
 from b2a.memory_store import LongTermMemoryStore
 from b2a.web_app import app
 
@@ -28,8 +28,8 @@ def test_architecture_recommendations() -> None:
     assert simple_rec["recommended_pattern"] == "PURE_DETERMINISTIC_SOFTWARE"
 
 
-def test_boss_harnesses_complete() -> None:
-    res = validate_boss_harness(Path("."))
+def test_agent_harnesses_complete() -> None:
+    res = validate_agent_harness(Path("."))
     assert res["all_passed"] is True
     assert res["passed"] == res["total"] == 19
 
@@ -44,7 +44,7 @@ def test_long_term_memory_and_web_ui(tmp_path: Path) -> None:
     client = TestClient(app)
     ui = client.get("/")
     assert ui.status_code == 200
-    assert "Architecture &amp; Boss-Harness Studio" in ui.text
+    assert "Architecture &amp; Agent Harness Studio" in ui.text
     h = client.get("/api/harnesses")
     assert h.status_code == 200
     assert h.json()["validation"]["all_passed"] is True

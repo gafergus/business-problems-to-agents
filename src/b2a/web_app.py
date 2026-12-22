@@ -1,4 +1,4 @@
-"""Interactive Web Interface for Business-Problems-to-Agents (Scorer, Boss Harnesses & Memory)."""
+"""Interactive Web Interface for Business-Problems-to-Agents (Scorer, Agent Harnesses & Memory)."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_boss_harness
+from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_agent_harness
 from b2a.memory_store import LongTermMemoryStore
 
 
-app = FastAPI(title="Business Problems to Agents — Architecture & Boss-Harness Studio", version="2.0.0")
+app = FastAPI(title="Business Problems to Agents — Architecture & Agent Harness Studio", version="2.0.0")
 
 _UI_PATH = Path(__file__).with_name("web_ui.html")
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -59,7 +59,7 @@ def web_ui() -> HTMLResponse:
 
 @app.get("/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "harness_validation": validate_boss_harness(_REPO_ROOT)}
+    return {"status": "ok", "harness_validation": validate_agent_harness(_REPO_ROOT)}
 
 
 @app.post("/api/score-problem")
@@ -69,7 +69,7 @@ def score_problem(p: ProblemIn) -> dict[str, Any]:
 
 @app.get("/api/harnesses")
 def list_harnesses() -> dict[str, Any]:
-    return {"files": list(HARNESS_FILES.keys()), "validation": validate_boss_harness(_REPO_ROOT)}
+    return {"files": list(HARNESS_FILES.keys()), "validation": validate_agent_harness(_REPO_ROOT)}
 
 
 @app.get("/api/harness-file")

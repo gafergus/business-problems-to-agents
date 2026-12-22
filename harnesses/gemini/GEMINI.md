@@ -1,4 +1,4 @@
-# GEMINI.md — Boss-Optimized Harness for Gemini CLI & Google Antigravity
+# GEMINI.md — Production Agent Harness for Gemini CLI & Google Antigravity
 
 Drop this file into the root of any repository alongside `.agent/rules/`, `.agent/skills/`, and `harnesses/shared/`.
 

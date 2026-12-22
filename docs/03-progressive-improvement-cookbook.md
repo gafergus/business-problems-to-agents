@@ -17,4 +17,4 @@ Never jump straight to a complex multi-agent system. Ship one verified layer at 
 
 ## Stage `v3` — Single Point of Access (MCP + API) & Continuous Reliability
 - Expose deterministic services and auditable agents over **MCP (JSON-RPC 2.0)** so other applications and coding agents consume them through one governed interface.
-- Wire `make test`, `make eval-check`, `make replay-check`, `make ablation`, `make pass-k`, and `make eval-trail` into your **Boss-Optimized Harness** (Antigravity, Claude Code, or Codex).
+- Wire `make test`, `make eval-check`, `make replay-check`, `make ablation`, `make pass-k`, and `make eval-trail` into your **Production Agent Harness** (Antigravity, Claude Code, or Codex).

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "business-problems-to-agents"
 version = "0.1.0"
-description = "Practical playbook, progressive cookbook, and Boss-Optimized coding agent harnesses for Google Antigravity, Claude Code, and OpenAI Codex."
+description = "Practical playbook, progressive cookbook, and production-grade coding agent harnesses for Google Antigravity, Claude Code, and OpenAI Codex."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [

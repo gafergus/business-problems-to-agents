@@ -1,6 +1,6 @@
 # Generally Useful MCP Servers for Production Engineering Harnesses
 
-Beyond domain-specific MCP servers (such as our Healthcare ER and Procurement Risk MCPs), a Boss-Optimized Harness connects coding and operations agents to a curated set of general-purpose MCP servers:
+Beyond domain-specific MCP servers (such as our Healthcare ER and Procurement Risk MCPs), a Production Agent Harness connects coding and operations agents to a curated set of general-purpose MCP servers:
 
 | Category | MCP Server | Package / Command | Primary Use Case |
 | :--- | :--- | :--- | :--- |

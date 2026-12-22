@@ -1,4 +1,4 @@
-# CLAUDE.md — Boss-Optimized Harness for Claude Code
+# CLAUDE.md — Production Agent Harness for Claude Code
 
 ## Project Mission & Architecture Guardrails
 - **Hot-path vs. Agentic boundary:** Never place LLM calls inside high-throughput (>1M/day) or low-latency (<50ms) pipelines. Compile declarative YAML configs offline; run pure deterministic/probabilistic code in production.

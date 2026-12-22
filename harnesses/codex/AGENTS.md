@@ -1,4 +1,4 @@
-# AGENTS.md — Boss-Optimized Harness for OpenAI Codex
+# AGENTS.md — Production Agent Harness for OpenAI Codex
 
 ## Operating Rules
 1. **Eval-First Development:** Always check `config/targets.json` before changing code or prompts. Never edit `config/targets.json` to make a failing run pass.

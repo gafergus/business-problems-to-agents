@@ -1,4 +1,4 @@
-# Boss-Optimized Harness Comparison: Antigravity vs. Claude Code vs. Codex
+# Production Agent Harness Comparison: Antigravity vs. Claude Code vs. Codex
 
 The best AI engineering teams do not rely on model memory for discipline—they encode their **eval gates, sealed hold-outs, replay checks, and safety invariants** directly into the coding agent's harness.
 

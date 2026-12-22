@@ -1,4 +1,4 @@
-"""Business-Problems-to-Agents: Architecture Decision Scorer & Boss-Harness Validator."""
+"""Business-Problems-to-Agents: Architecture Decision Scorer & Agent Harness Validator."""
 
 from __future__ import annotations
 
@@ -56,8 +56,8 @@ def recommend_architecture(profile: ProblemProfile) -> dict[str, Any]:
     }
 
 
-def validate_boss_harness(repo_root: Path) -> dict[str, Any]:
-    """Verify presence of Antigravity, Claude Code, and Codex boss-optimized harness files."""
+def validate_agent_harness(repo_root: Path) -> dict[str, Any]:
+    """Verify presence of Antigravity, Claude Code, and Codex production agent harness files."""
     checks = {
         "gemini_md": (repo_root / "harnesses/gemini/GEMINI.md").exists(),
         "antigravity_rules": (repo_root / "harnesses/antigravity/.agent/rules/eval-first-engineering.md").exists(),
@@ -84,7 +84,7 @@ def validate_boss_harness(repo_root: Path) -> dict[str, Any]:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Boss-Harness Validator & Architecture Decision Scorer.")
+    p = argparse.ArgumentParser(description="Agent Harness Validator & Architecture Decision Scorer.")
     p.add_argument("--repo", type=Path, default=Path("."))
     p.add_argument("--demo-architecture-score", action="store_true")
     args = p.parse_args()
@@ -101,8 +101,8 @@ def main() -> None:
             print(f"\n• {rec['problem']}\n  -> Pattern:   {rec['recommended_pattern']}\n  -> Rationale: {rec['rationale']}")
         return
 
-    res = validate_boss_harness(args.repo)
-    print(f"=== Boss-Optimized Harness Validation ({res['passed']}/{res['total']}) ===")
+    res = validate_agent_harness(args.repo)
+    print(f"=== Production Agent Harness Validation ({res['passed']}/{res['total']}) ===")
     print(json.dumps(res, indent=2))
     if not res["all_passed"]:
         raise SystemExit(1)

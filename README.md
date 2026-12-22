@@ -1,11 +1,11 @@
-# Business Problems to Agents: Playbook, Cookbook & Boss-Optimized Coding Harnesses
+# Business Problems to Agents: Playbook, Cookbook & Production Agent Harnesses
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Harnesses: Antigravity · Claude Code · Codex](https://img.shields.io/badge/harnesses-Antigravity_%7C_Claude_Code_%7C_Codex-blueviolet.svg)](#boss-optimized-harnesses)
+[![Harnesses: Antigravity · Claude Code · Codex](https://img.shields.io/badge/harnesses-Antigravity_%7C_Claude_Code_%7C_Codex-blueviolet.svg)](#production-agent-harnesses)
 [![Methodology: Pre-Registered Evals](https://img.shields.io/badge/evals-replay_%2B_ablation_%2B_pass%5Ek-orange.svg)](#the-three-repo-blueprint)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-> **How to actually build production software with LLMs:** Know when **NOT** to put an agent in production (100M+ Healthcare Entity Resolution), know when **TO** use a bounded agent (B2B Procurement Risk Triage), enforce **decision-grade experimental evals** (replay, safety ablation, `pass^k`, hash-chained audit trails), and lock every discipline into a **Boss-Optimized Harness** for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**.
+> **How to actually build production software with LLMs:** Know when **NOT** to put an agent in production (100M+ Healthcare Entity Resolution), know when **TO** use a bounded agent (B2B Procurement Risk Triage), enforce **decision-grade experimental evals** (replay, safety ablation, `pass^k`, hash-chained audit trails), and lock every discipline into a **Production Agent Harness** for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**.
 
 ---
 
@@ -38,7 +38,7 @@ flowchart LR
 
 ---
 
-## Boss-Optimized Harnesses (Copy-Paste Ready)
+## Production Agent Harnesses (Copy-Paste Ready)
 
 Encode eval-first engineering, sealed hold-outs, replay verification, and safety gates directly into your coding agent so discipline is **automatic**:
 
@@ -64,7 +64,7 @@ See [`harnesses/COMPARISON.md`](harnesses/COMPARISON.md) for the full side-by-si
 ## Interactive Jupyter Notebooks
 
 - [`notebooks/01_architecture_decision_workshop.ipynb`](notebooks/01_architecture_decision_workshop.ipynb) — Score your own business problem and get an architecture & guardrail recommendation.
-- [`notebooks/02_boss_harness_quickstart.ipynb`](notebooks/02_boss_harness_quickstart.ipynb) — Validate and inspect the Antigravity, Claude Code, and Codex harness templates.
+- [`notebooks/02_agent_harness_quickstart.ipynb`](notebooks/02_agent_harness_quickstart.ipynb) — Validate and inspect the Antigravity, Claude Code, and Codex harness templates.
 
 ---
 
