@@ -25,16 +25,29 @@
 
 ---
 
-## The Three-Repo Blueprint
+## The Process & Three-Repo Blueprint
+
+Start **here** with the end-to-end engineering process, then move into the matching reference implementation repository based on your workload's throughput, latency, and ambiguity profile:
 
 ```mermaid
-flowchart LR
-    BP["business-problems-to-agents\n(This Repo)\nPlaybook · Cookbook\nAntigravity / Claude Code / Codex Harnesses"]
+flowchart TB
+    S1["Step 1: Gather Business Problem & Edge Cases\nError-cost asymmetry · Real failure taxonomy"] --> S2["Step 2: Score & Classify Architecture\nmake demo-triage · docs/01-business-problem-to-architecture.md"]
+    S2 --> S3["Step 3: Lock Pre-Registered Targets & Agent Harness\ntargets.json · GEMINI.md · CLAUDE.md · AGENTS.md · Skills & Hooks"]
+    S3 --> S4["Step 4: Progressive Build (v0 -> v3) & Experimental Evals\nMcNemar Baseline · Replay · 84-Case Ablation · pass^k · Hash-Chained Audit"]
 
-    BP -->|"High-Throughput Pattern\n(Offline LLM Compiler -> 0 LLM calls in prod)"| R1["enterprise-er-and-agentic-decisions\n100M+ Healthcare FEBRL ER\nRules + Fuzzy + Fellegi-Sunter\nREST API + MCP Server"]
-
-    BP -->|"Bounded Agentic Pattern\n(Defense-in-Depth + Audit + Evals)"| R2["agentic-blueprint\nB2B Procurement Risk Agent\nSHA-256 Ledger · Replay · Ablation · pass^k\nMCP Server"]
+    S4 -->|"High-Throughput / Low-Latency (100M+ Scale)\nOffline LLM Config Compiler -> 0 LLM Calls in Prod"| R1["Move to Repo 1:\nenterprise-er-and-agentic-decisions\nHealthcare FEBRL ER + REST API + MCP"]
+    S4 -->|"High-Ambiguity / High-Stakes Decisions\nBounded 5-Agent Orchestrator + Defense-in-Depth"| R2["Move to Repo 2:\nagentic-blueprint\nB2B Procurement Risk Agent + Evals + MCP"]
+    S4 -->|"Need Custom / Distilled Open-Weight Models\nPre-training -> SFT -> RLHF -> LoRA/DPO -> Distillation -> GRPO"| R4["Move to Companion Repo:\nllm-training-handbook\nApple Silicon MPS / CUDA / CPU PyTorch"]
 ```
+
+### Move to the Reference Repositories
+
+| Step / Workload | Target Repository | What You Get |
+| :--- | :--- | :--- |
+| **Start Here (Process & Harnesses)** | **[`gafergus/business-problems-to-agents`](https://github.com/gafergus/business-problems-to-agents)** *(this repo)* | Architecture decision scorer, progressive `v0 → v3` cookbook, Production Agent Harnesses (`GEMINI.md`, `CLAUDE.md`, `AGENTS.md`, Skills, Hooks, MCP catalog, SQLite FTS5 long-term storage), Web Studio |
+| **Path A: 100M+ Non-Agentic Hot Path** | **[`gafergus/enterprise-er-and-agentic-decisions`](https://github.com/gafergus/enterprise-er-and-agentic-decisions)** | Healthcare FEBRL Patient EMPI, Offline LLM Config Compiler (`er_config.yaml`), 3-engine scorer (Rules + Fuzzy + Fellegi–Sunter), constrained clustering, Web UI, FastAPI REST API & MCP Server |
+| **Path B: Auditable Multi-Agent Decisions** | **[`gafergus/agentic-blueprint`](https://github.com/gafergus/agentic-blueprint)** | 5-Agent B2B Procurement Risk Orchestrator, SHA-256 hash-chained audit ledger, 4-suite experimental evals (McNemar, Replay, 84-case Ablation, `pass^5`), 7-phase Production Change Control guide, Web UI & MCP Server |
+| **Path C: Custom Model Training & Distillation** | **[`gafergus/llm-training-handbook`](https://github.com/gafergus/llm-training-handbook)** | Complete academic monograph & runnable PyTorch pipeline from Pre-training through SFT, RLHF (PPO), LoRA/DPO, Knowledge Distillation, RFT/RLOO, and GRPO |
 
 ---
 
