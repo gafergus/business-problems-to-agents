@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "enterprise-healthcare-er": {
+      "command": "python",
+      "args": ["-m", "enterprise_er.mcp_server"],
+      "cwd": "../enterprise-er-and-agentic-decisions"
+    },
+    "procurement-risk-agent": {
+      "command": "python",
+      "args": ["-m", "agentic_blueprint.mcp_server"],
+      "cwd": "../agentic-blueprint"
+    }
+  }
+}

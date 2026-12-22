@@ -1,0 +1,102 @@
+"""Business-Problems-to-Agents: Architecture Decision Scorer & Boss-Harness Validator."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+
+@dataclass
+class ProblemProfile:
+    name: str
+    records_per_day: int
+    latency_budget_ms: int
+    ambiguity_level: str  # low | medium | high
+    cost_of_false_action: str  # low | medium | catastrophic
+    requires_multi_tool_investigation: bool
+
+
+def recommend_architecture(profile: ProblemProfile) -> dict[str, Any]:
+    """Map a real business problem to Deterministic, Offline-LLM-Compiled, or Bounded Agentic."""
+    if profile.ambiguity_level == "low" and not profile.requires_multi_tool_investigation and profile.records_per_day < 1_000_000:
+        pattern = "PURE_DETERMINISTIC_SOFTWARE"
+        rationale = "Low ambiguity and low volume do not need an LLM at all; ship clean deterministic code."
+    elif profile.records_per_day >= 1_000_000 or profile.latency_budget_ms <= 50:
+        pattern = "OFFLINE_LLM_COMPILED_DETERMINISTIC_HOT_PATH"
+        rationale = (
+            "Volume (>=1M/day) or strict latency (<=50ms) forbids LLMs on the hot path. "
+            "Use LLMs offline to compile validated configs/rules/blocking keys, and run pure code in production "
+            "(Reference: enterprise-er-and-agentic-decisions)."
+        )
+    elif profile.requires_multi_tool_investigation or profile.ambiguity_level == "high":
+        pattern = "BOUNDED_AGENTIC_WITH_DETERMINISTIC_SAFETY_LAYERS"
+        rationale = (
+            "Manageable volume with high ambiguity/multi-tool triage justifies an online bounded agent, "
+            "wrapped in deterministic second-reading policy layers, hash-chained audit logs, and pre-registered evals "
+            "(Reference: agentic-blueprint)."
+        )
+    else:
+        pattern = "PURE_DETERMINISTIC_SOFTWARE"
+        rationale = "Low ambiguity and low volume do not need an LLM at all; ship clean deterministic code."
+
+    return {
+        "problem": profile.name,
+        "recommended_pattern": pattern,
+        "rationale": rationale,
+        "required_guardrails": [
+            "pre-registered targets.json",
+            "baseline paired McNemar comparison",
+            "zero-model-call replay check",
+            "safety-layer ablation" if "AGENTIC" in pattern else "blocking/scoring layer ablation",
+            "pass^k repeat-trial reliability" if "AGENTIC" in pattern else "asymmetric overlay threshold",
+        ],
+    }
+
+
+def validate_boss_harness(repo_root: Path) -> dict[str, Any]:
+    """Verify presence of Antigravity, Claude Code, and Codex boss-optimized harness files."""
+    checks = {
+        "antigravity_rules": (repo_root / "harnesses/antigravity/.agent/rules/eval-first-engineering.md").exists(),
+        "antigravity_skill": (repo_root / "harnesses/antigravity/.agent/skills/progressive-eval-workflow/SKILL.md").exists(),
+        "antigravity_mcp": (repo_root / "harnesses/antigravity/mcp_config.json").exists(),
+        "claude_code_md": (repo_root / "harnesses/claude-code/CLAUDE.md").exists(),
+        "claude_code_hooks": (repo_root / "harnesses/claude-code/.claude/settings.json").exists(),
+        "claude_code_command": (repo_root / "harnesses/claude-code/.claude/commands/run-eval-gate.md").exists(),
+        "codex_agents_md": (repo_root / "harnesses/codex/AGENTS.md").exists(),
+        "codex_verify_script": (repo_root / "harnesses/codex/codex_verify.sh").exists(),
+        "comparison_matrix": (repo_root / "harnesses/COMPARISON.md").exists(),
+    }
+    passed = sum(1 for v in checks.values() if v)
+    return {"all_passed": passed == len(checks), "passed": passed, "total": len(checks), "checks": checks}
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="Boss-Harness Validator & Architecture Decision Scorer.")
+    p.add_argument("--repo", type=Path, default=Path("."))
+    p.add_argument("--demo-architecture-score", action="store_true")
+    args = p.parse_args()
+
+    if args.demo_architecture_score:
+        examples = [
+            ProblemProfile("Healthcare Patient EMPI (100M+ records)", 15_000_000, 15, "medium", "catastrophic", False),
+            ProblemProfile("B2B Procurement & BEC Invoice Triage", 2_500, 3000, "high", "catastrophic", True),
+            ProblemProfile("Internal CSV Currency Conversion", 500, 10, "low", "low", False),
+        ]
+        print("=== Business Problem -> Architecture Decision Matrix ===")
+        for ex in examples:
+            rec = recommend_architecture(ex)
+            print(f"\n• {rec['problem']}\n  -> Pattern:   {rec['recommended_pattern']}\n  -> Rationale: {rec['rationale']}")
+        return
+
+    res = validate_boss_harness(args.repo)
+    print(f"=== Boss-Optimized Harness Validation ({res['passed']}/{res['total']}) ===")
+    print(json.dumps(res, indent=2))
+    if not res["all_passed"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

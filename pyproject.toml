@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "business-problems-to-agents"
+version = "0.1.0"
+description = "Practical playbook, progressive cookbook, and Boss-Optimized coding agent harnesses for Google Antigravity, Claude Code, and OpenAI Codex."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Glen Ferguson", email = "glen@ferguson76.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.29.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/b2a"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

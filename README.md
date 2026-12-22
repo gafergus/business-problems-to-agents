@@ -1,0 +1,91 @@
+# Business Problems to Agents: Playbook, Cookbook & Boss-Optimized Coding Harnesses
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Harnesses: Antigravity · Claude Code · Codex](https://img.shields.io/badge/harnesses-Antigravity_%7C_Claude_Code_%7C_Codex-blueviolet.svg)](#boss-optimized-harnesses)
+[![Methodology: Pre-Registered Evals](https://img.shields.io/badge/evals-replay_%2B_ablation_%2B_pass%5Ek-orange.svg)](#the-three-repo-blueprint)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+> **How to actually build production software with LLMs:** Know when **NOT** to put an agent in production (100M+ Healthcare Entity Resolution), know when **TO** use a bounded agent (B2B Procurement Risk Triage), enforce **decision-grade experimental evals** (replay, safety ablation, `pass^k`, hash-chained audit trails), and lock every discipline into a **Boss-Optimized Harness** for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**.
+
+---
+
+## Live Usage Demo
+
+![Business Problems to Agents Live Demo](assets/demo.gif)
+
+> Full HD recording: [`assets/demo.mp4`](assets/demo.mp4)
+
+---
+
+## The Three-Repo Blueprint
+
+```mermaid
+flowchart LR
+    BP["business-problems-to-agents\n(This Repo)\nPlaybook · Cookbook\nAntigravity / Claude Code / Codex Harnesses"]
+
+    BP -->|"High-Throughput Pattern\n(Offline LLM Compiler -> 0 LLM calls in prod)"| R1["enterprise-er-and-agentic-decisions\n100M+ Healthcare FEBRL ER\nRules + Fuzzy + Fellegi-Sunter\nREST API + MCP Server"]
+
+    BP -->|"Bounded Agentic Pattern\n(Defense-in-Depth + Audit + Evals)"| R2["agentic-blueprint\nB2B Procurement Risk Agent\nSHA-256 Ledger · Replay · Ablation · pass^k\nMCP Server"]
+```
+
+---
+
+## Boss-Optimized Harnesses (Copy-Paste Ready)
+
+Encode eval-first engineering, sealed hold-outs, replay verification, and safety gates directly into your coding agent so discipline is **automatic**:
+
+| Agent | Included Harness Files | Key Guardrails |
+| :--- | :--- | :--- |
+| **Google Antigravity** | [`harnesses/antigravity/.agent/rules/eval-first-engineering.md`](harnesses/antigravity/.agent/rules/eval-first-engineering.md)<br>[`harnesses/antigravity/.agent/skills/progressive-eval-workflow/SKILL.md`](harnesses/antigravity/.agent/skills/progressive-eval-workflow/SKILL.md)<br>[`harnesses/antigravity/mcp_config.json`](harnesses/antigravity/mcp_config.json) | Always-on eval rules, progressive workflow skill, MCP wiring to ER & Procurement servers |
+| **Claude Code** | [`harnesses/claude-code/CLAUDE.md`](harnesses/claude-code/CLAUDE.md)<br>[`harnesses/claude-code/.claude/settings.json`](harnesses/claude-code/.claude/settings.json)<br>[`harnesses/claude-code/.claude/commands/run-eval-gate.md`](harnesses/claude-code/.claude/commands/run-eval-gate.md) | Sealed hold-out read-deny permissions, `PreToolUse` bash guard, `Stop` hook running `make test && make eval-check` |
+| **OpenAI Codex** | [`harnesses/codex/AGENTS.md`](harnesses/codex/AGENTS.md)<br>[`harnesses/codex/codex_verify.sh`](harnesses/codex/codex_verify.sh) | Strict `AGENTS.md` operating rules + deterministic exit-0 verification script |
+
+See [`harnesses/COMPARISON.md`](harnesses/COMPARISON.md) for the full side-by-side mapping.
+
+---
+
+## Playbook & Progressive Cookbook
+
+1. **[01 — Business Problem to Architecture](docs/01-business-problem-to-architecture.md)** — Deterministic vs. Offline LLM Compiler vs. Bounded Agentic decision framework.
+2. **[02 — Experimental Eval Playbook](docs/02-experimental-eval-playbook.md)** — Pre-registered targets, 4 suites, McNemar baselines, zero-model replay, 84-case safety ablation, `pass^k`, and hash-chained audit trails.
+3. **[03 — Progressive Improvement Cookbook (`v0` → `v3`)](docs/03-progressive-improvement-cookbook.md)** — One-change-at-a-time shipping guide.
+
+---
+
+## Interactive Jupyter Notebooks
+
+- [`notebooks/01_architecture_decision_workshop.ipynb`](notebooks/01_architecture_decision_workshop.ipynb) — Score your own business problem and get an architecture & guardrail recommendation.
+- [`notebooks/02_boss_harness_quickstart.ipynb`](notebooks/02_boss_harness_quickstart.ipynb) — Validate and inspect the Antigravity, Claude Code, and Codex harness templates.
+
+---
+
+## Quickstart
+
+```bash
+git clone https://github.com/gafergus/business-problems-to-agents.git
+cd business-problems-to-agents
+uv venv && source .venv/bin/activate
+uv pip install -e ".[notebooks,dev]"
+
+# Score real business problems into Deterministic vs Offline-Compiled vs Agentic
+make demo-triage
+
+# Validate all Antigravity, Claude Code, and Codex harness files
+make validate-harnesses
+
+# Run pytest
+make test
+```
+
+---
+
+## Companion Repositories
+
+1. **[`enterprise-er-and-agentic-decisions`](https://github.com/gafergus/enterprise-er-and-agentic-decisions)** — High-throughput non-agentic Healthcare ER (FEBRL) + Offline LLM Config Compiler + REST API & MCP.
+2. **[`agentic-blueprint`](https://github.com/gafergus/agentic-blueprint)** — Auditable, configurable Agentic B2B Procurement Risk System with Pre-Registered Evals, Replay, Ablation, `pass^k`, and MCP.
+
+---
+
+## License
+
+MIT License — Copyright (c) 2026 Glen Ferguson.

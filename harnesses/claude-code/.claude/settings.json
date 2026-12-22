@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/holdout/**)",
+      "Read(**/*holdout_sealed*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'import json,sys; cmd=json.load(sys.stdin).get(\"tool_input\",{}).get(\"command\",\"\"); sys.exit(2 if \"holdout_sealed\" in cmd else 0)'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "make test && make eval-check"
+          }
+        ]
+      }
+    ]
+  }
+}
