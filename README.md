@@ -11,13 +11,19 @@
 
 ## Live Usage Demos
 
-### 1. Interactive Web Studio (`make serve-web` → `http://127.0.0.1:8002`)
+### 1. Working Inside Google Antigravity (`business-problem-wizard` + `mcp-discovery-and-wiring` + `evals-maker`)
+
+![Google Antigravity Workflow Demo](assets/antigravity_demo.gif)
+
+> Full HD Antigravity session recording: [`assets/antigravity_demo.mp4`](assets/antigravity_demo.mp4)
+
+### 2. Interactive Web Studio (`make serve-web` → `http://127.0.0.1:8002`)
 
 ![Business Problems to Agents Web Interface Demo](assets/web_demo.gif)
 
 > Full HD Web UI recording: [`assets/web_demo.mp4`](assets/web_demo.mp4)
 
-### 2. CLI Architecture Scorer & 19-Check Harness Validator (`make demo-triage && make validate-harnesses`)
+### 3. CLI Architecture Scorer & Harness Doctor (`make demo-triage && make validate-harnesses`)
 
 ![Business Problems to Agents CLI Demo](assets/demo.gif)
 
