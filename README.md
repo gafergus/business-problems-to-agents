@@ -51,16 +51,60 @@ flowchart TB
 
 ---
 
-## Production Agent Harnesses (Copy-Paste Ready)
+## How to Call the Entry Point (Terminal, Claude Code, Antigravity/Gemini & Codex)
 
-Encode eval-first engineering, sealed hold-outs, replay verification, and safety gates directly into your coding agent so discipline is **automatic**:
+Whether you are working directly in a terminal or inside a coding agent session, start every new business problem through the **Business-Problem-to-Harness Wizard**. It interviews you about the problem, queries the **Live Foundation MCP Directory**, selects the architecture & agents, maps when to build stakeholder buy-in artifacts/webpages, and stamps out the complete governed repository (including CI, 4-suite evals, and synced harnesses).
 
-| Agent | Included Harness Files | Key Guardrails |
+| Where You Are | How to Call It | What It Does |
 | :--- | :--- | :--- |
-| **Gemini CLI / Antigravity** | [`harnesses/gemini/GEMINI.md`](harnesses/gemini/GEMINI.md)<br>[`harnesses/antigravity/.agent/rules/eval-first-engineering.md`](harnesses/antigravity/.agent/rules/eval-first-engineering.md)<br>4 Skills (`progressive-eval-workflow`, `architecture-triage`, `production-change-control`, `long-term-memory-ops`)<br>2 Hooks (`pre_commit_eval_gate.sh`, `pii_log_scanner_hook.py`) | Always-on eval rules, skills, PII/eval hooks, MCP wiring |
-| **Claude Code** | [`harnesses/claude-code/CLAUDE.md`](harnesses/claude-code/CLAUDE.md)<br>[`harnesses/claude-code/.claude/settings.json`](harnesses/claude-code/.claude/settings.json)<br>[`harnesses/claude-code/.claude/commands/run-eval-gate.md`](harnesses/claude-code/.claude/commands/run-eval-gate.md) | Sealed hold-out read-deny permissions, `PreToolUse` bash guard, `Stop` hook running `make test && make eval-check` |
-| **OpenAI Codex** | [`harnesses/codex/AGENTS.md`](harnesses/codex/AGENTS.md)<br>[`harnesses/codex/codex_verify.sh`](harnesses/codex/codex_verify.sh) | Strict `AGENTS.md` operating rules + deterministic exit-0 verification script |
-| **Shared Sub-Files & Storage** | [`harnesses/shared/USEFUL_MCP_SERVERS.md`](harnesses/shared/USEFUL_MCP_SERVERS.md) + [`mcp_catalog.json`](harnesses/shared/mcp_catalog.json)<br>[`harnesses/shared/LONG_TERM_STORAGE.md`](harnesses/shared/LONG_TERM_STORAGE.md) + [`src/b2a/memory_store.py`](src/b2a/memory_store.py)<br>[`harnesses/shared/SUBAGENT_ROLES.md`](harnesses/shared/SUBAGENT_ROLES.md) · [`PRODUCTION_CHANGE_CHECKLIST.md`](harnesses/shared/PRODUCTION_CHANGE_CHECKLIST.md) | Curated general-purpose MCP servers, SQLite FTS5 / `pgvector` long-term memory, subagent contracts |
+| **Interactive Terminal** | `b2a-start` *(or `make start-interactive`)* | Runs a 7-question terminal Q&A interview; prints the tailored blueprint or scaffolds the full project directory |
+| **Non-Interactive CLI** | `b2a-start --name claims-triage --pain "BEC fraud" --records-per-day 3000 --latency-ms 2500 --ambiguity high --out ./claims-triage` | Stamps out the full repo + `SPEC.md`, `PLAN.md`, `ADR-0001.md`, `HANDOFF.md`, 4-suite evals, and `.github/workflows/eval-gate.yml` |
+| **Claude Code Session** | `/start-business-problem` *(defined in [`.claude/commands/start-business-problem.md`](harnesses/claude-code/.claude/commands/start-business-problem.md))* | Interviews you in chat, searches the MCP directory, runs `b2a.wizard`, and walks you through the buy-in & `v0 → v3` plan |
+| **Google Antigravity / Gemini CLI** | Ask the agent to run the **`business-problem-wizard`** skill ([`SKILL.md`](harnesses/antigravity/.agent/skills/business-problem-wizard/SKILL.md)) | Follows the structured 5-input intake, syncs official MCPs with Tier 0/1/2 permissions, and scaffolds the workspace |
+| **OpenAI Codex Session** | `./harnesses/codex/start_problem.sh --name <project> --out <dir>` | Executes the wizard directly inside Codex's sandboxed shell |
+| **Interactive Web Studio** | `make serve-web` → open `http://127.0.0.1:8002` | Browser-based Architecture Scorer, Harness Browser, and SQLite FTS5 Long-Term Memory tester |
+
+---
+
+## Single Source of Truth, Live MCP Sync & CI Eval-Gate
+
+### 1. Single-Source-of-Truth Harness Compiler (`config/harness.yaml`)
+Edit rules, anti-doom-loop budgets (`max_consecutive_test_failures_before_rca: 3`), Tier 0/1/2 permissions, subagent isolation contracts, and hooks **once** in [`config/harness.yaml`](config/harness.yaml), then compile synced outputs for all four tools:
+
+```bash
+make compile-harness       # Compiles 13 synced files + harnesses/compiled_manifest.json
+make validate-harnesses    # Runs the 38-check Harness Doctor (including SHA-256 semantic parity)
+```
+
+### 2. Live Official Foundation MCP Directory Sync
+Pull the latest servers live from the official Model Context Protocol Registry (`https://registry.modelcontextprotocol.io/v0/servers`), merge with curated foundation servers, and assign Tier 0 (Read-Only) / Tier 1 (Scoped Local Write) / Tier 2 (Human-Gated) classifications:
+
+```bash
+b2a-sync-mcp                                        # or: make sync-mcp-registry
+python -m b2a.mcp_registry --search postgres github # Search cached directory by keyword
+```
+
+### 3. Directory Maker, Evals Maker & Automated GitHub Actions CI Gate
+Stamp out a governed project, a SHA-256 sealed 4-suite eval harness, and [`.github/workflows/eval-gate.yml`](.github/workflows/eval-gate.yml) (which runs `pytest`, Harness Doctor, and `evals/runner.py --mode eval-check` on every PR):
+
+```bash
+python -m b2a.directory_maker --name claims-adjudication --pattern bounded-agentic --out ./claims-adjudication
+python -m b2a.evals_maker --domain claims-adjudication --out ./claims-adjudication --min-accuracy 0.95
+```
+
+---
+
+## Production Agent Harnesses (All 10 Pillars — Copy-Paste Ready)
+
+Encode eval-first engineering, sealed hold-outs, replay verification, anti-doom-loop budgets, and safety gates directly into your coding agent so discipline is **automatic**:
+
+| Agent / Layer | Included Harness Files | Key Guardrails |
+| :--- | :--- | :--- |
+| **Single Source of Truth** | [`config/harness.yaml`](config/harness.yaml) → [`src/b2a/harness_compiler.py`](src/b2a/harness_compiler.py)<br>[`harnesses/compiled_manifest.json`](harnesses/compiled_manifest.json) | Compiles drift-free configs for every tool; verified by 38-check Semantic Parity Harness Doctor |
+| **Gemini CLI / Antigravity** | [`harnesses/gemini/GEMINI.md`](harnesses/gemini/GEMINI.md)<br>[`harnesses/antigravity/.agent/rules/eval-first-engineering.md`](harnesses/antigravity/.agent/rules/eval-first-engineering.md)<br>**12 Skills** (`business-problem-wizard`, `mcp-discovery-and-wiring`, `directory-maker`, `evals-maker`, `progressive-eval-workflow`, `architecture-triage`, `production-change-control`, `long-term-memory-ops`, `debugging-root-cause`, `pr-review-security-audit`, `prompt-schema-migration`, `incident-to-pinned-eval`)<br>**4 Hooks** (`pre_commit_eval_gate.sh`, `pii_log_scanner_hook.py`, `destructive_and_holdout_guard.py`, `session_context_injector.py`) | Always-on eval rules, full hook lifecycle (`PreToolUse`, `PostToolUse`, `SessionStart`, `Stop`), MCP discovery & wiring |
+| **Claude Code** | [`harnesses/claude-code/CLAUDE.md`](harnesses/claude-code/CLAUDE.md)<br>[`harnesses/claude-code/.claude/settings.json`](harnesses/claude-code/.claude/settings.json)<br>Slash commands: [`/start-business-problem`](harnesses/claude-code/.claude/commands/start-business-problem.md), [`/run-eval-gate`](harnesses/claude-code/.claude/commands/run-eval-gate.md)<br>**4 Isolated Subagents:** `researcher`, `implementer`, `adversarial-reviewer`, `eval-runner` | Sealed hold-out & `.env` read-deny, `PreToolUse` destructive guard, `PostToolUse` PII scan, `Stop` eval gate, isolated subagents |
+| **OpenAI Codex** | [`harnesses/codex/AGENTS.md`](harnesses/codex/AGENTS.md)<br>[`harnesses/codex/start_problem.sh`](harnesses/codex/start_problem.sh) · [`harnesses/codex/codex_verify.sh`](harnesses/codex/codex_verify.sh) | Strict `AGENTS.md` operating rules, wizard launcher, deterministic exit-0 verification gate |
+| **Templates, Buy-In & Storage** | [`SPEC.md`](harnesses/templates/SPEC.md) · [`PLAN.md`](harnesses/templates/PLAN.md) · [`ADR_0001.md`](harnesses/templates/ADR_0001.md) · [`HANDOFF.md`](harnesses/templates/HANDOFF.md) · Scoped `RULES.md`<br>[`BUY_IN_ARTIFACTS_GUIDE.md`](harnesses/shared/BUY_IN_ARTIFACTS_GUIDE.md) · [`USEFUL_MCP_SERVERS.md`](harnesses/shared/USEFUL_MCP_SERVERS.md) · [`LONG_TERM_STORAGE.md`](harnesses/shared/LONG_TERM_STORAGE.md) + [`src/b2a/memory_store.py`](src/b2a/memory_store.py) | Stakeholder buy-in timing (Pre-`v0`, Post-`v1`, Pre-Launch), live MCP catalog, SQLite FTS5 long-term memory, GitHub Actions CI gate |
 
 See [`harnesses/COMPARISON.md`](harnesses/COMPARISON.md) for the full side-by-side mapping.
 
