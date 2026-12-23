@@ -151,15 +151,25 @@ make eval-check
     # Copy Production Agent Harness files (GEMINI.md, CLAUDE.md, AGENTS.md, Rules, Skills, Hooks)
     if include_harnesses:
         harness_copies = [
+            ("config/harness.yaml", "config/harness.yaml"),
             ("harnesses/gemini/GEMINI.md", "GEMINI.md"),
             ("harnesses/claude-code/CLAUDE.md", "CLAUDE.md"),
             ("harnesses/claude-code/.claude/settings.json", ".claude/settings.json"),
             ("harnesses/claude-code/.claude/commands/run-eval-gate.md", ".claude/commands/run-eval-gate.md"),
+            ("harnesses/claude-code/.claude/agents/researcher.md", ".claude/agents/researcher.md"),
+            ("harnesses/claude-code/.claude/agents/implementer.md", ".claude/agents/implementer.md"),
+            ("harnesses/claude-code/.claude/agents/adversarial-reviewer.md", ".claude/agents/adversarial-reviewer.md"),
+            ("harnesses/claude-code/.claude/agents/eval-runner.md", ".claude/agents/eval-runner.md"),
             ("harnesses/codex/AGENTS.md", "AGENTS.md"),
             ("harnesses/codex/codex_verify.sh", "codex_verify.sh"),
             ("harnesses/antigravity/.agent/rules/eval-first-engineering.md", ".agent/rules/eval-first-engineering.md"),
             ("harnesses/antigravity/.agent/hooks/pre_commit_eval_gate.sh", ".agent/hooks/pre_commit_eval_gate.sh"),
             ("harnesses/antigravity/.agent/hooks/pii_log_scanner_hook.py", ".agent/hooks/pii_log_scanner_hook.py"),
+            ("harnesses/antigravity/.agent/hooks/destructive_and_holdout_guard.py", ".agent/hooks/destructive_and_holdout_guard.py"),
+            ("harnesses/antigravity/.agent/hooks/session_context_injector.py", ".agent/hooks/session_context_injector.py"),
+            ("harnesses/templates/scoped_rules/src_RULES.md", "src/RULES.md"),
+            ("harnesses/templates/scoped_rules/evals_RULES.md", "evals/RULES.md"),
+            ("harnesses/templates/scoped_rules/config_RULES.md", "config/RULES.md"),
         ]
         for src_rel, dst_rel in harness_copies:
             src_p = _REPO_ROOT / src_rel

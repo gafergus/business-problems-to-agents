@@ -90,13 +90,19 @@ cd business-problems-to-agents
 uv venv && source .venv/bin/activate
 uv pip install -e ".[notebooks,dev]"
 
-# Score real business problems into Deterministic vs Offline-Compiled vs Agentic
-make demo-triage
+# 1. Start from a business problem -> full blueprint (agents, MCPs, buy-in artifacts, iteration plan)
+make start
 
-# Validate all Antigravity, Claude Code, and Codex harness files
+# 2. Compile synced GEMINI.md, CLAUDE.md, AGENTS.md, hooks & subagents from config/harness.yaml
+make compile-harness
+
+# 3. Run the 38-check Semantic Parity Harness Doctor
 make validate-harnesses
 
-# Run pytest
+# 4. Launch the Interactive Web Studio (http://127.0.0.1:8002)
+make serve-web
+
+# 5. Run pytest
 make test
 ```
 

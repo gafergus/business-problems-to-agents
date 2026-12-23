@@ -10,9 +10,11 @@ from fastapi.testclient import TestClient
 
 from b2a.directory_maker import create_project_directory
 from b2a.evals_maker import create_eval_suite
+from b2a.harness_compiler import compile_all_harnesses
 from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_agent_harness
 from b2a.memory_store import LongTermMemoryStore
 from b2a.web_app import app
+from b2a.wizard import BusinessProblemIntake, bootstrap_from_wizard
 
 
 def test_architecture_recommendations() -> None:
@@ -33,9 +35,31 @@ def test_architecture_recommendations() -> None:
 
 
 def test_agent_harnesses_complete() -> None:
+    manifest = compile_all_harnesses(Path("."))
+    assert len(manifest["compiled_files"]) >= 12
     res = validate_agent_harness(Path("."))
     assert res["all_passed"] is True
-    assert res["passed"] == res["total"] == 21
+    assert res["checks"]["semantic_parity_with_harness_yaml"] is True
+    assert res["passed"] == res["total"] == 38
+
+
+def test_wizard_entry_point_end_to_end(tmp_path: Path) -> None:
+    intake = BusinessProblemIntake(
+        project_name="fraud-wire-triage",
+        business_pain="High BEC fraud risk with 90% false positives on legacy router.",
+        records_per_day=4000,
+        latency_budget_ms=2000,
+        ambiguity_level="high",
+    )
+    out = bootstrap_from_wizard(intake, tmp_path / "fraud-wire-triage")
+    bp = out["blueprint"]
+    assert bp["recommended_pattern"] == "BOUNDED_AGENTIC_WITH_DETERMINISTIC_SAFETY_LAYERS"
+    assert len(bp["recommended_mcp_servers"]) >= 4
+    assert len(bp["buy_in_artifacts_schedule"]) == 3
+    assert (tmp_path / "fraud-wire-triage/SPEC.md").exists()
+    assert (tmp_path / "fraud-wire-triage/PLAN.md").exists()
+    assert (tmp_path / "fraud-wire-triage/HANDOFF.md").exists()
+    assert (tmp_path / "fraud-wire-triage/.claude/agents/adversarial-reviewer.md").exists()
 
 
 def test_directory_maker_and_evals_maker_end_to_end(tmp_path: Path) -> None:

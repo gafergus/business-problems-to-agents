@@ -11,6 +11,7 @@ from pydantic import BaseModel
 
 from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_agent_harness
 from b2a.memory_store import LongTermMemoryStore
+from b2a.wizard import BusinessProblemIntake, build_problem_to_harness_plan
 
 
 app = FastAPI(title="Business Problems to Agents — Architecture & Agent Harness Studio", version="2.0.0")
@@ -25,12 +26,14 @@ if not _MEMORY.recall("healthcare", limit=1):
     _MEMORY.remember("V-1004", "Vostok Maritime Holdings flagged on sanctions watchlist; mandatory HOLD_INVOICE_RISK enforced via add-back.", ["procurement", "sanctions", "audit"], "seed-2")
 
 HARNESS_FILES: dict[str, str] = {
-    "GEMINI.md (Gemini / Antigravity)": "harnesses/gemini/GEMINI.md",
-    "CLAUDE.md (Claude Code)": "harnesses/claude-code/CLAUDE.md",
-    "AGENTS.md (OpenAI Codex)": "harnesses/codex/AGENTS.md",
-    "Antigravity Eval Rule": "harnesses/antigravity/.agent/rules/eval-first-engineering.md",
-    "Claude Code Hooks (settings.json)": "harnesses/claude-code/.claude/settings.json",
+    "config/harness.yaml (Single Source of Truth)": "config/harness.yaml",
+    "GEMINI.md (Compiled — Gemini / Antigravity)": "harnesses/gemini/GEMINI.md",
+    "CLAUDE.md (Compiled — Claude Code)": "harnesses/claude-code/CLAUDE.md",
+    "AGENTS.md (Compiled — OpenAI Codex)": "harnesses/codex/AGENTS.md",
+    "Claude Code Hooks (Compiled settings.json)": "harnesses/claude-code/.claude/settings.json",
+    "MCP Discovery & Wiring Skill": "harnesses/antigravity/.agent/skills/mcp-discovery-and-wiring/SKILL.md",
     "Useful MCP Servers Catalog": "harnesses/shared/USEFUL_MCP_SERVERS.md",
+    "Stakeholder Buy-In Artifacts Guide": "harnesses/shared/BUY_IN_ARTIFACTS_GUIDE.md",
     "Long-Term Storage Blueprint": "harnesses/shared/LONG_TERM_STORAGE.md",
     "Production Change Checklist": "harnesses/shared/PRODUCTION_CHANGE_CHECKLIST.md",
     "Side-by-Side Comparison Matrix": "harnesses/COMPARISON.md",
@@ -65,6 +68,20 @@ def health() -> dict[str, Any]:
 @app.post("/api/score-problem")
 def score_problem(p: ProblemIn) -> dict[str, Any]:
     return recommend_architecture(ProblemProfile(**p.model_dump()))
+
+
+@app.post("/api/wizard-blueprint")
+def wizard_blueprint(p: ProblemIn) -> dict[str, Any]:
+    intake = BusinessProblemIntake(
+        project_name=p.name,
+        business_pain=f"Operational triage & automation for {p.name}",
+        records_per_day=p.records_per_day,
+        latency_budget_ms=p.latency_budget_ms,
+        ambiguity_level=p.ambiguity_level,
+        cost_of_false_action=p.cost_of_false_action,
+        requires_multi_tool_investigation=p.requires_multi_tool_investigation,
+    )
+    return build_problem_to_harness_plan(intake)
 
 
 @app.get("/api/harnesses")

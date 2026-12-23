@@ -1,0 +1,20 @@
+{
+  "source": "config/harness.yaml",
+  "source_hash": "46a27817894128a5",
+  "version": "2.0.0",
+  "compiled_files": {
+    "harnesses/gemini/GEMINI.md": "1d80c9268a0655b7",
+    "harnesses/claude-code/CLAUDE.md": "e12625572c9967d9",
+    "harnesses/codex/AGENTS.md": "89935789b517ef81",
+    "harnesses/antigravity/.agent/rules/eval-first-engineering.md": "1c72097f1ecfc26f",
+    "harnesses/claude-code/.claude/agents/researcher.md": "c36d78b89a9b5924",
+    "harnesses/claude-code/.claude/agents/implementer.md": "9dbfc74dcd203596",
+    "harnesses/claude-code/.claude/agents/adversarial-reviewer.md": "17e2dfe0c81c08f1",
+    "harnesses/claude-code/.claude/agents/eval-runner.md": "f5d6670290e6ea1b",
+    "harnesses/claude-code/.claude/settings.json": "14fced99ca5386c2",
+    "harnesses/codex/codex_verify.sh": "114f2164d9dc9878",
+    "harnesses/templates/scoped_rules/src_RULES.md": "be37a0527848cb65",
+    "harnesses/templates/scoped_rules/evals_RULES.md": "93060bf8b6476ef8",
+    "harnesses/templates/scoped_rules/config_RULES.md": "831df00b03902d07"
+  }
+}

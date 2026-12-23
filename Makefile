@@ -1,12 +1,18 @@
-.PHONY: test validate-harnesses demo-triage serve-web
+.PHONY: test validate-harnesses compile-harness start demo-triage serve-web
 
 PYTHON ?= .venv/bin/python
 
 test:
 	$(PYTHON) -m pytest -v
 
+compile-harness:
+	$(PYTHON) -m b2a.harness_compiler --repo .
+
 validate-harnesses:
 	$(PYTHON) -m b2a.harness_validator --repo .
+
+start:
+	$(PYTHON) -m b2a.wizard
 
 demo-triage:
 	$(PYTHON) -m b2a.harness_validator --demo-architecture-score

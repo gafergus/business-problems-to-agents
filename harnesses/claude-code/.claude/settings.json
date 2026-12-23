@@ -1,8 +1,12 @@
 {
+  "_compiled_from": "config/harness.yaml#46a27817894128a5",
   "permissions": {
     "deny": [
       "Read(**/holdout/**)",
-      "Read(**/*holdout_sealed*)"
+      "Read(**/*holdout_sealed*)",
+      "Read(**/.env)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)"
     ]
   },
   "hooks": {
@@ -12,7 +16,28 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -c 'import json,sys; cmd=json.load(sys.stdin).get(\"tool_input\",{}).get(\"command\",\"\"); sys.exit(2 if \"holdout_sealed\" in cmd else 0)'"
+            "command": "python3 harnesses/antigravity/.agent/hooks/destructive_and_holdout_guard.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 harnesses/antigravity/.agent/hooks/pii_log_scanner_hook.py"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 harnesses/antigravity/.agent/hooks/session_context_injector.py"
           }
         ]
       }
