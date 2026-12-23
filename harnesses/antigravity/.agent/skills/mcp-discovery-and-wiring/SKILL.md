@@ -11,9 +11,9 @@ Use this skill whenever a new business problem needs external data, databases, b
    - Check the **Foundation Provider Directories** first (official Anthropic MCP Registry, Google/Antigravity Marketplace, GitHub, Postgres, SQLite, Playwright) before writing a custom MCP server.
    - Reference `harnesses/shared/USEFUL_MCP_SERVERS.md` and `harnesses/shared/mcp_catalog.json`.
 2. **Assign Least-Privilege Permission Tiers:**
-   - **Tier 0 (Read-Only Auto-Approve):** `git`, read-only `sqlite`/`postgres`, `fetch` docs, deterministic ER lookup (`enterprise-healthcare-er`).
+   - **Tier 0 (Read-Only Auto-Approve):** `git`, read-only `sqlite`/`postgres`, `fetch` docs, deterministic read-only domain lookup MCPs.
    - **Tier 1 (Scoped Local Write):** Local workspace edits, test/eval runners, redacted episodic memory (`memory`).
-   - **Tier 2 (Human-Gated Approval Required):** `github` PR merge/release, live ERP/financial holds (`procurement-risk-agent`), authenticated `playwright`, production DB writes.
+   - **Tier 2 (Human-Gated Approval Required):** `github` PR merge/release, domain write/approval MCPs, authenticated `playwright`, production DB writes.
 3. **Wire & Smoke-Test:**
    - Add only the minimal required servers to `mcp_config.json` (Antigravity) and `.mcp.json` (Claude Code).
    - Never hardcode API tokens — always use `${ENV_VAR}` placeholders.

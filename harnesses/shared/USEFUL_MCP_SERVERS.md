@@ -1,6 +1,6 @@
 # Generally Useful MCP Servers for Production Engineering Harnesses
 
-Beyond domain-specific MCP servers (such as our Healthcare ER and Procurement Risk MCPs), a Production Agent Harness connects coding and operations agents to a curated set of general-purpose MCP servers:
+Beyond your own custom domain MCP servers, a Production Agent Harness connects coding and operations agents to a curated set of general-purpose foundation MCP servers:
 
 | Category | MCP Server | Package / Command | Primary Use Case |
 | :--- | :--- | :--- | :--- |
@@ -12,7 +12,6 @@ Beyond domain-specific MCP servers (such as our Healthcare ER and Procurement Ri
 | **Web & Docs** | `fetch` | `uvx mcp-server-fetch` | Pulling live API specs, RFCs, and regulatory bulletins |
 | **Browser / QA** | `playwright` | `npx -y @playwright/mcp@latest` | End-to-end web UI verification, visual regression testing |
 | **Reasoning** | `sequential-thinking` | `npx -y @modelcontextprotocol/server-sequential-thinking` | Structured multi-step decomposition on complex refactors |
-| **Domain Systems** | `enterprise-healthcare-er` | `python -m enterprise_er.mcp_server` | Sub-millisecond deterministic patient EMPI resolution |
-| **Domain Systems** | `procurement-risk-agent` | `python -m agentic_blueprint.mcp_server` | Auditable multi-agent B2B vendor & BEC invoice triage |
+| **Custom Domain** | `your-domain-service-mcp` | `python -m your_package.mcp_server` | Governed single point of access for your own domain engine or agent |
 
 See [`mcp_catalog.json`](mcp_catalog.json) for the copy-paste JSON configuration.

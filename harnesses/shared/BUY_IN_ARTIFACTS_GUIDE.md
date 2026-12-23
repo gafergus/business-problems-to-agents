@@ -9,4 +9,4 @@ Technical perfection fails if finance, legal, compliance, or operations leadersh
 | **Pre-Launch (`v2`/`v3`)** | Legal, InfoSec, Audit & Executive Sponsor | **Launch Readiness Package:** McNemar paired scorecard, 84-case Safety Ablation table, `pass^5` reliability proof, SHA-256 Audit Chain verification, and 1-command Rollback Plan | 0.5 day | Unlock **Production Launch (`LAUNCH`)** sign-off |
 
 ## Rule of Thumb
-- **Do NOT** build a full React/frontend framework during `v0`. A single self-contained FastAPI HTML/JS console (like the Web UIs in `enterprise-er-and-agentic-decisions` and `agentic-blueprint`) takes <150 lines, runs locally in 1 command (`make serve-web`), and lets non-technical stakeholders test their nastiest edge cases live.
+- **Do NOT** build a full React/frontend framework during `v0`. A single self-contained FastAPI HTML/JS console takes <150 lines, runs locally in 1 command (`make serve-web`), and lets non-technical stakeholders test their nastiest edge cases live.

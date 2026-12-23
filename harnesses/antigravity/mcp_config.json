@@ -1,14 +1,20 @@
 {
   "mcpServers": {
-    "enterprise-healthcare-er": {
-      "command": "python",
-      "args": ["-m", "enterprise_er.mcp_server"],
-      "cwd": "../enterprise-er-and-agentic-decisions"
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git"]
     },
-    "procurement-risk-agent": {
-      "command": "python",
-      "args": ["-m", "agentic_blueprint.mcp_server"],
-      "cwd": "../agentic-blueprint"
+    "sqlite-long-term-memory": {
+      "command": "uvx",
+      "args": ["mcp-server-sqlite", "--db-path", "./runs/long_term_memory.sqlite"]
+    },
+    "knowledge-graph-memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"]
+    },
+    "web-fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
     }
   }
 }

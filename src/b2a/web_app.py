@@ -20,10 +20,10 @@ _UI_PATH = Path(__file__).with_name("web_ui.html")
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _MEMORY = LongTermMemoryStore(_REPO_ROOT / "runs/web_long_term_memory.sqlite")
 
-# Seed initial helpful episodic memories if empty
-if not _MEMORY.recall("healthcare", limit=1):
-    _MEMORY.remember("EMPI-000001", "Healthcare EMPI at 100M+ scale uses offline LLM config compiler and zero LLM calls on hot path.", ["architecture", "healthcare", "er"], "seed-1")
-    _MEMORY.remember("V-1004", "Vostok Maritime Holdings flagged on sanctions watchlist; mandatory HOLD_INVOICE_RISK enforced via add-back.", ["procurement", "sanctions", "audit"], "seed-2")
+# Seed generic test-fixture episodic memories if empty (for local testing & demo only)
+if not _MEMORY.recall("hot path", limit=1):
+    _MEMORY.remember("ENTITY-TEST-001", "Test fixture: High-throughput matching workloads (>10M records/day) use offline LLM config compilation with zero LLM calls on the hot path.", ["test-fixture", "architecture", "high-throughput"], "seed-1")
+    _MEMORY.remember("CASE-TEST-002", "Test fixture: High-risk exception flagged by deterministic add-back safety layer; mandatory human approval hold enforced.", ["test-fixture", "safety", "audit"], "seed-2")
 
 HARNESS_FILES: dict[str, str] = {
     "config/harness.yaml (Single Source of Truth)": "config/harness.yaml",

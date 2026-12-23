@@ -5,7 +5,7 @@
 [![Methodology: Pre-Registered Evals](https://img.shields.io/badge/evals-replay_%2B_ablation_%2B_pass%5Ek-orange.svg)](#the-three-repo-blueprint)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-> **How to actually build production software with LLMs:** Know when **NOT** to put an agent in production (100M+ Healthcare Entity Resolution), know when **TO** use a bounded agent (B2B Procurement Risk Triage), enforce **decision-grade experimental evals** (replay, safety ablation, `pass^k`, hash-chained audit trails), and lock every discipline into a **Production Agent Harness** for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**.
+> **100% Standalone & Domain-Agnostic Project & Agent Harness Maker:** This repository is a completely standalone tool for turning *any* business problem into a governed software architecture, project directory, 4-suite eval harness, and synced **Production Agent Harness** (`GEMINI.md`, `CLAUDE.md`, `AGENTS.md`, Skills, Hooks, MCP catalog, and SQLite FTS5 long-term memory) for **Google Antigravity**, **Claude Code**, and **OpenAI Codex**. It has **zero dependency** on any other repository; any sample problem profiles or fixtures included here are **strictly for testing and demonstration**.
 
 ---
 
@@ -31,9 +31,9 @@
 
 ---
 
-## The Process & Three-Repo Blueprint
+## The Engineering Process (and Optional Reference Implementations)
 
-Start **here** with the end-to-end engineering process, then move into the matching reference implementation repository based on your workload's throughput, latency, and ambiguity profile:
+Use this repository **standalone** for any business problem in any domain. The companion repositories below are **optional, independent reference examples** illustrating how the resulting architecture patterns look on public/synthetic test datasets:
 
 ```mermaid
 flowchart TB

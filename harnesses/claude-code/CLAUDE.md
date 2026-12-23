@@ -1,4 +1,4 @@
-<!-- COMPILED FROM config/harness.yaml (hash=46a27817894128a5) — DO NOT HAND-EDIT; RUN `make compile-harness` -->
+<!-- COMPILED FROM config/harness.yaml (hash=8192eca1a412c035) — DO NOT HAND-EDIT; RUN `make compile-harness` -->
 # CLAUDE.md — Production Agent Harness (Claude Code)
 
 > **Philosophy:** Eval-first, deterministic defense-in-depth, zero unverified claims, full auditability.

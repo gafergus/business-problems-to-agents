@@ -28,15 +28,13 @@ def recommend_architecture(profile: ProblemProfile) -> dict[str, Any]:
         pattern = "OFFLINE_LLM_COMPILED_DETERMINISTIC_HOT_PATH"
         rationale = (
             "Volume (>=1M/day) or strict latency (<=50ms) forbids LLMs on the hot path. "
-            "Use LLMs offline to compile validated configs/rules/blocking keys, and run pure code in production "
-            "(Reference: enterprise-er-and-agentic-decisions)."
+            "Use LLMs offline to compile validated configs/rules/blocking keys, and run pure code in production."
         )
     elif profile.requires_multi_tool_investigation or profile.ambiguity_level == "high":
         pattern = "BOUNDED_AGENTIC_WITH_DETERMINISTIC_SAFETY_LAYERS"
         rationale = (
             "Manageable volume with high ambiguity/multi-tool triage justifies an online bounded agent, "
-            "wrapped in deterministic second-reading policy layers, hash-chained audit logs, and pre-registered evals "
-            "(Reference: agentic-blueprint)."
+            "wrapped in deterministic second-reading policy layers, hash-chained audit logs, and pre-registered evals."
         )
     else:
         pattern = "PURE_DETERMINISTIC_SOFTWARE"

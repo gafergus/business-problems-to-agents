@@ -41,11 +41,11 @@
       <div class="panel">
         <h2>1. Business Problem → Architecture Decision Scorer</h2>
         <div class="btn-row">
-          <button class="sec" onclick="preset('er')">100M+ Healthcare ER</button>
-          <button class="sec" onclick="preset('proc')">B2B Procurement Triage</button>
-          <button class="sec" onclick="preset('csv')">Simple CSV Transform</button>
+          <button class="sec" onclick="preset('er')">Test Sample: High-Throughput Matching</button>
+          <button class="sec" onclick="preset('proc')">Test Sample: Ambiguous Risk Triage</button>
+          <button class="sec" onclick="preset('csv')">Test Sample: Simple ETL</button>
         </div>
-        <label>Business Problem Name</label><input id="p-name" value="B2B Procurement & BEC Invoice Triage" />
+        <label>Business Problem Name</label><input id="p-name" value="High-Risk Exception & Document Triage" />
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div><label>Records / Day</label><input id="p-vol" type="number" value="2500" /></div>
           <div><label>Latency Budget (ms)</label><input id="p-lat" type="number" value="3000" /></div>
@@ -71,15 +71,15 @@
       <h2>3. Long-Term Episodic Memory Store (SQLite + FTS5 with Auto PII Redaction)</h2>
       <div class="grid-2">
         <div>
-          <label>Entity ID</label><input id="m-ent" value="VENDOR-902" />
+          <label>Entity ID</label><input id="m-ent" value="CASE-TEST-902" />
           <label>Memory Content (try adding ACCT-12345678 to test redaction)</label>
-          <input id="m-text" value="Analyst confirmed ACCT-12345678 bank drift was fraudulent BEC attempt." />
+          <input id="m-text" value="Analyst confirmed ACCT-12345678 account change triggered mandatory human review." />
           <button onclick="saveMemory()">Store Redacted Memory</button>
         </div>
         <div>
           <label>Search Long-Term Memory (FTS5 BM25)</label>
           <div style="display:flex;gap:8px;">
-            <input id="m-q" value="sanctions OR healthcare OR BEC" />
+            <input id="m-q" value="safety OR high-throughput OR account" />
             <button class="sec" onclick="searchMemory()" style="height:35px;">Recall</button>
           </div>
           <pre id="mem-results" style="max-height:160px;"></pre>
@@ -91,11 +91,11 @@
   <script>
     function preset(k) {
       if (k === 'er') {
-        document.getElementById('p-name').value = 'Healthcare Patient EMPI (100M+ records)';
+        document.getElementById('p-name').value = 'High-Throughput Record Matching (100M+ scale)';
         document.getElementById('p-vol').value = 15000000; document.getElementById('p-lat').value = 15;
         document.getElementById('p-amb').value = 'medium'; document.getElementById('p-tools').value = 'false';
       } else if (k === 'proc') {
-        document.getElementById('p-name').value = 'B2B Procurement & BEC Invoice Triage';
+        document.getElementById('p-name').value = 'High-Risk Exception & Document Triage';
         document.getElementById('p-vol').value = 2500; document.getElementById('p-lat').value = 3000;
         document.getElementById('p-amb').value = 'high'; document.getElementById('p-tools').value = 'true';
       } else {

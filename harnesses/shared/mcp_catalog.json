@@ -5,6 +5,10 @@
       "args": ["-y", "@modelcontextprotocol/server-github"],
       "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" }
     },
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git"]
+    },
     "sqlite-long-term-memory": {
       "command": "uvx",
       "args": ["mcp-server-sqlite", "--db-path", "./runs/long_term_memory.sqlite"]
@@ -25,13 +29,9 @@
       "command": "npx",
       "args": ["-y", "@playwright/mcp@latest"]
     },
-    "enterprise-healthcare-er": {
+    "your-domain-service-mcp": {
       "command": "python",
-      "args": ["-m", "enterprise_er.mcp_server"]
-    },
-    "procurement-risk-agent": {
-      "command": "python",
-      "args": ["-m", "agentic_blueprint.mcp_server"]
+      "args": ["-m", "your_package.mcp_server"]
     }
   }
 }

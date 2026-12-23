@@ -1,20 +1,20 @@
 {
   "source": "config/harness.yaml",
-  "source_hash": "46a27817894128a5",
+  "source_hash": "8192eca1a412c035",
   "version": "2.0.0",
   "compiled_files": {
-    "harnesses/gemini/GEMINI.md": "f7c27dfe10807b18",
-    "harnesses/claude-code/CLAUDE.md": "454be41f17efa057",
-    "harnesses/codex/AGENTS.md": "4a3b71e9da9a0b9c",
-    "harnesses/antigravity/.agent/rules/eval-first-engineering.md": "1eb208fc6269f7b6",
-    "harnesses/claude-code/.claude/agents/researcher.md": "c36d78b89a9b5924",
-    "harnesses/claude-code/.claude/agents/implementer.md": "9dbfc74dcd203596",
-    "harnesses/claude-code/.claude/agents/adversarial-reviewer.md": "17e2dfe0c81c08f1",
-    "harnesses/claude-code/.claude/agents/eval-runner.md": "f5d6670290e6ea1b",
-    "harnesses/claude-code/.claude/settings.json": "14fced99ca5386c2",
-    "harnesses/codex/codex_verify.sh": "114f2164d9dc9878",
-    "harnesses/templates/scoped_rules/src_RULES.md": "be37a0527848cb65",
-    "harnesses/templates/scoped_rules/evals_RULES.md": "93060bf8b6476ef8",
-    "harnesses/templates/scoped_rules/config_RULES.md": "831df00b03902d07"
+    "harnesses/gemini/GEMINI.md": "cb95229a51b0538c",
+    "harnesses/claude-code/CLAUDE.md": "387ade807a52174d",
+    "harnesses/codex/AGENTS.md": "befcb3ea69300f1d",
+    "harnesses/antigravity/.agent/rules/eval-first-engineering.md": "16377b56f9b9fc25",
+    "harnesses/claude-code/.claude/agents/researcher.md": "b55c3f59abd42b12",
+    "harnesses/claude-code/.claude/agents/implementer.md": "a1d971e27d088f95",
+    "harnesses/claude-code/.claude/agents/adversarial-reviewer.md": "c3432aeb6d65d80e",
+    "harnesses/claude-code/.claude/agents/eval-runner.md": "1ee9de534dfc47d2",
+    "harnesses/claude-code/.claude/settings.json": "cd228db0d846acca",
+    "harnesses/codex/codex_verify.sh": "0634bb088544d6c9",
+    "harnesses/templates/scoped_rules/src_RULES.md": "c8036966be506ab2",
+    "harnesses/templates/scoped_rules/evals_RULES.md": "06f26e46bee41503",
+    "harnesses/templates/scoped_rules/config_RULES.md": "0f924ca50809ffdd"
   }
 }

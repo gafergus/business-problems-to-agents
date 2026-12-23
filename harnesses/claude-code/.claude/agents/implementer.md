@@ -1,4 +1,4 @@
-<!-- COMPILED FROM config/harness.yaml (hash=46a27817894128a5) -->
+<!-- COMPILED FROM config/harness.yaml (hash=8192eca1a412c035) -->
 ---
 name: implementer
 description: Scoped code & configuration author executing an approved PLAN.md step

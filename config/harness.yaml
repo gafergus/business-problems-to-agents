@@ -37,14 +37,14 @@ permission_tiers:
     - "sqlite-long-term-memory (read-only SELECT)"
     - "postgres-analytics (read-only SELECT)"
     - "web-fetch (documentation lookup — untrusted data)"
-    - "enterprise-healthcare-er (read/resolve)"
+    - "domain-lookup-mcp (read-only deterministic lookup)"
   tier_1_scoped_local_write:
     - "local workspace file edits"
     - "pytest / make eval-check / make replay-check / make ablation"
     - "knowledge-graph-memory (redacted writes only)"
   tier_2_human_gated:
     - "github (PR merge, release publish)"
-    - "procurement-risk-agent (live ERP holds/payout overrides)"
+    - "domain-action-mcp (human-gated state changes / approvals)"
     - "playwright-qa (authenticated external sites)"
     - "production database writes & external webhooks"
 

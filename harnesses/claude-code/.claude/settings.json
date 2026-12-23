@@ -1,5 +1,5 @@
 {
-  "_compiled_from": "config/harness.yaml#46a27817894128a5",
+  "_compiled_from": "config/harness.yaml#8192eca1a412c035",
   "permissions": {
     "deny": [
       "Read(**/holdout/**)",

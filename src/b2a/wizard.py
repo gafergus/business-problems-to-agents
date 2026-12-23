@@ -49,9 +49,9 @@ def recommend_mcp_servers(intake: BusinessProblemIntake, pattern: str) -> list[d
         mcps.append({"name": "fetch", "provider": "Anthropic Official", "tier": "Tier 0 (Untrusted Data)", "why": "Pull external API specs & regulatory bulletins"})
     if "AGENTIC" in pattern:
         mcps.append({"name": "playwright-qa", "provider": "Microsoft Official", "tier": "Tier 2 (Human-Gated)", "why": "Verify interactive Web Console & buy-in demos"})
-        mcps.append({"name": "procurement-risk-agent (or domain MCP)", "provider": "Custom Domain MCP", "tier": "Tier 2 (Human-Gated)", "why": "Governed single point of access for domain triage"})
+        mcps.append({"name": "your-domain-agent-mcp", "provider": "Custom Domain MCP", "tier": "Tier 2 (Human-Gated)", "why": "Governed single point of access for your domain triage agent"})
     if "OFFLINE_LLM" in pattern:
-        mcps.append({"name": "enterprise-healthcare-er (or domain ER MCP)", "provider": "Custom Domain MCP", "tier": "Tier 0 (Deterministic Hot Path)", "why": "Sub-millisecond entity resolution with 0 LLM calls"})
+        mcps.append({"name": "your-deterministic-service-mcp", "provider": "Custom Domain MCP", "tier": "Tier 0 (Deterministic Hot Path)", "why": "Sub-millisecond deterministic resolution with 0 LLM calls"})
     return mcps
 
 

@@ -1,4 +1,4 @@
-<!-- COMPILED FROM config/harness.yaml (hash=46a27817894128a5) -->
+<!-- COMPILED FROM config/harness.yaml (hash=8192eca1a412c035) -->
 ---
 name: adversarial-reviewer
 description: Read-only red-teamer checking security, PII leaks, prompt injection, and edge cases
