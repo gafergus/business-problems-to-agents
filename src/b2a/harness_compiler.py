@@ -66,6 +66,13 @@ def _render_rules_markdown(title: str, spec: dict[str, Any], spec_hash: str) -> 
 - Session Handoff Protocol: `harnesses/templates/HANDOFF.md`
 - Production Change Control Checklist: `harnesses/shared/PRODUCTION_CHANGE_CHECKLIST.md`
 
+## Entry Point: Starting a New Business Problem
+- **Terminal Interactive Q&A:** `b2a-start` (or `make start-interactive`)
+- **Claude Code:** `/start-business-problem` (`.claude/commands/start-business-problem.md`)
+- **Gemini CLI / Google Antigravity:** Invoke `business-problem-wizard` skill
+- **OpenAI Codex:** `./start_problem.sh --name <project> --out <dir>`
+- **Sync Official Foundation MCP Directory:** `b2a-sync-mcp` (or `make sync-mcp-registry`)
+
 ## Mandatory Verification Gate (Exit Code 0 Required)
 ```bash
 {verify_cmds}

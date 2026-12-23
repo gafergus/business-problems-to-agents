@@ -151,17 +151,20 @@ make eval-check
     # Copy Production Agent Harness files (GEMINI.md, CLAUDE.md, AGENTS.md, Rules, Skills, Hooks)
     if include_harnesses:
         harness_copies = [
+            (".github/workflows/eval-gate.yml", ".github/workflows/eval-gate.yml"),
             ("config/harness.yaml", "config/harness.yaml"),
             ("harnesses/gemini/GEMINI.md", "GEMINI.md"),
             ("harnesses/claude-code/CLAUDE.md", "CLAUDE.md"),
             ("harnesses/claude-code/.claude/settings.json", ".claude/settings.json"),
             ("harnesses/claude-code/.claude/commands/run-eval-gate.md", ".claude/commands/run-eval-gate.md"),
+            ("harnesses/claude-code/.claude/commands/start-business-problem.md", ".claude/commands/start-business-problem.md"),
             ("harnesses/claude-code/.claude/agents/researcher.md", ".claude/agents/researcher.md"),
             ("harnesses/claude-code/.claude/agents/implementer.md", ".claude/agents/implementer.md"),
             ("harnesses/claude-code/.claude/agents/adversarial-reviewer.md", ".claude/agents/adversarial-reviewer.md"),
             ("harnesses/claude-code/.claude/agents/eval-runner.md", ".claude/agents/eval-runner.md"),
             ("harnesses/codex/AGENTS.md", "AGENTS.md"),
             ("harnesses/codex/codex_verify.sh", "codex_verify.sh"),
+            ("harnesses/codex/start_problem.sh", "start_problem.sh"),
             ("harnesses/antigravity/.agent/rules/eval-first-engineering.md", ".agent/rules/eval-first-engineering.md"),
             ("harnesses/antigravity/.agent/hooks/pre_commit_eval_gate.sh", ".agent/hooks/pre_commit_eval_gate.sh"),
             ("harnesses/antigravity/.agent/hooks/pii_log_scanner_hook.py", ".agent/hooks/pii_log_scanner_hook.py"),

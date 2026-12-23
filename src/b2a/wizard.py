@@ -177,9 +177,39 @@ def bootstrap_from_wizard(intake: BusinessProblemIntake, out_dir: Path) -> dict[
     return {"blueprint": plan, "directory_report": dir_rep, "evals_report": ev_rep}
 
 
+def prompt_interactive_intake() -> tuple[BusinessProblemIntake, Path | None]:
+    """Interactive terminal Q&A mode for humans running `b2a-start` or `make start-interactive`."""
+    print("=== Business-Problem-to-Harness Interactive Wizard ===")
+    name = input("1. Project name [vendor-claims-triage]: ").strip() or "vendor-claims-triage"
+    pain = input("2. Core business pain [High false positives & missed fraud holds]: ").strip() or "High false positives & missed fraud holds"
+    vol = int(input("3. Expected records per day [3000]: ").strip() or "3000")
+    lat = int(input("4. Latency budget in ms [2500]: ").strip() or "2500")
+    amb = (input("5. Ambiguity level (low/medium/high) [high]: ").strip().lower() or "high")
+    if amb not in {"low", "medium", "high"}:
+        amb = "high"
+    sources_raw = input("6. Data sources (comma-separated) [postgres,email_or_docs]: ").strip() or "postgres,email_or_docs"
+    out_raw = input("7. Output directory to scaffold (leave blank for blueprint only): ").strip()
+    out_dir = Path(out_raw) if out_raw else None
+
+    intake = BusinessProblemIntake(
+        project_name=name,
+        business_pain=pain,
+        records_per_day=vol,
+        latency_budget_ms=lat,
+        ambiguity_level=amb,
+        data_sources=[s.strip() for s in sources_raw.split(",") if s.strip()],
+    )
+    return intake, out_dir
+
+
 def main() -> None:
-    p = argparse.ArgumentParser(description="Business-Problem-to-Harness Entry Point Wizard.")
-    p.add_argument("--name", default="vendor-claims-triage")
+    import sys
+
+    p = argparse.ArgumentParser(
+        description="Business-Problem-to-Harness Entry Point Wizard (Terminal, Claude Code, Antigravity, Codex)."
+    )
+    p.add_argument("--interactive", "-i", action="store_true", help="Run interactive terminal Q&A interview.")
+    p.add_argument("--name", default=None)
     p.add_argument("--pain", default="High false positives and missed fraud holds in multi-source triage.")
     p.add_argument("--records-per-day", type=int, default=3000)
     p.add_argument("--latency-ms", type=int, default=2500)
@@ -187,16 +217,24 @@ def main() -> None:
     p.add_argument("--out", type=Path, default=None, help="If provided, stamp out the full project directory here.")
     args = p.parse_args()
 
-    intake = BusinessProblemIntake(
-        project_name=args.name,
-        business_pain=args.pain,
-        records_per_day=args.records_per_day,
-        latency_budget_ms=args.latency_ms,
-        ambiguity_level=args.ambiguity,
-    )
-    if args.out:
-        res = bootstrap_from_wizard(intake, args.out)
-        print(f"Bootstrapped '{args.name}' -> {args.out} ({res['directory_report']['files_created']} repo files + {res['evals_report']['files_created']} eval files)")
+    if args.interactive or (args.name is None and sys.stdin.isatty()):
+        intake, out_dir = prompt_interactive_intake()
+    else:
+        intake = BusinessProblemIntake(
+            project_name=args.name or "vendor-claims-triage",
+            business_pain=args.pain,
+            records_per_day=args.records_per_day,
+            latency_budget_ms=args.latency_ms,
+            ambiguity_level=args.ambiguity,
+        )
+        out_dir = args.out
+
+    if out_dir:
+        res = bootstrap_from_wizard(intake, out_dir)
+        print(
+            f"Bootstrapped '{intake.project_name}' -> {out_dir} "
+            f"({res['directory_report']['files_created']} repo files + {res['evals_report']['files_created']} eval files)"
+        )
     else:
         plan = build_problem_to_harness_plan(intake)
         print(json.dumps(plan, indent=2))

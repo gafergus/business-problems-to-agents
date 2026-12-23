@@ -28,6 +28,10 @@ dev = [
     "pytest>=8.0.0",
 ]
 
+[project.scripts]
+b2a-start = "b2a.wizard:main"
+b2a-sync-mcp = "b2a.mcp_registry:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/b2a"]
 

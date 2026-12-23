@@ -12,6 +12,7 @@ from b2a.directory_maker import create_project_directory
 from b2a.evals_maker import create_eval_suite
 from b2a.harness_compiler import compile_all_harnesses
 from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_agent_harness
+from b2a.mcp_registry import search_mcp_directory, sync_mcp_registry
 from b2a.memory_store import LongTermMemoryStore
 from b2a.web_app import app
 from b2a.wizard import BusinessProblemIntake, bootstrap_from_wizard
@@ -60,6 +61,17 @@ def test_wizard_entry_point_end_to_end(tmp_path: Path) -> None:
     assert (tmp_path / "fraud-wire-triage/PLAN.md").exists()
     assert (tmp_path / "fraud-wire-triage/HANDOFF.md").exists()
     assert (tmp_path / "fraud-wire-triage/.claude/agents/adversarial-reviewer.md").exists()
+    assert (tmp_path / "fraud-wire-triage/.github/workflows/eval-gate.yml").exists()
+    assert (tmp_path / "fraud-wire-triage/.claude/commands/start-business-problem.md").exists()
+
+
+def test_mcp_registry_sync_and_search(tmp_path: Path) -> None:
+    cache = tmp_path / "mcp_cache.json"
+    res = sync_mcp_registry(cache_path=cache, allow_network=False)
+    assert cache.exists()
+    assert res["total_servers"] >= 8
+    hits = search_mcp_directory(["postgres", "github"], cache_path=cache)
+    assert len(hits) >= 2
 
 
 def test_directory_maker_and_evals_maker_end_to_end(tmp_path: Path) -> None:

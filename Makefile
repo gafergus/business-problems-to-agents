@@ -1,4 +1,4 @@
-.PHONY: test validate-harnesses compile-harness start demo-triage serve-web
+.PHONY: test validate-harnesses compile-harness sync-mcp-registry start start-interactive demo-triage serve-web
 
 PYTHON ?= .venv/bin/python
 
@@ -11,8 +11,14 @@ compile-harness:
 validate-harnesses:
 	$(PYTHON) -m b2a.harness_validator --repo .
 
+sync-mcp-registry:
+	$(PYTHON) -m b2a.mcp_registry
+
 start:
 	$(PYTHON) -m b2a.wizard
+
+start-interactive:
+	$(PYTHON) -m b2a.wizard --interactive
 
 demo-triage:
 	$(PYTHON) -m b2a.harness_validator --demo-architecture-score
