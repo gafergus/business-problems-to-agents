@@ -57,6 +57,39 @@ flowchart TB
 
 ---
 
+## Simple 1-Command Install (Antigravity, Claude Code & Codex)
+
+Install the package once, then drop the Production Agent Harness into **any existing repo** or **globally into your user config** with a single `b2a-install` command:
+
+```bash
+# 1. Install the CLI tools (`b2a-install`, `b2a-start`, `b2a-sync-mcp`)
+pip install "git+https://github.com/gafergus/business-problems-to-agents.git"
+# (Or locally: git clone https://github.com/gafergus/business-problems-to-agents.git && cd business-problems-to-agents && pip install -e .)
+```
+
+### Option A: Install Into Any Project Repo (Recommended — Team-Shared)
+```bash
+# Install ALL three harnesses (Antigravity/Gemini + Claude Code + Codex) into your project:
+b2a-install --tool all --target /path/to/your-repo
+
+# Or install for a single tool only:
+b2a-install --tool antigravity --target /path/to/your-repo   # -> GEMINI.md, .agent/{rules,skills,hooks}, mcp_config.json
+b2a-install --tool claude-code --target /path/to/your-repo   # -> CLAUDE.md, .claude/{settings.json,commands,agents}
+b2a-install --tool codex       --target /path/to/your-repo   # -> AGENTS.md, codex_verify.sh, start_problem.sh
+
+# Preview what will be copied first (zero writes):
+b2a-install --tool all --target /path/to/your-repo --dry-run
+```
+
+### Option B: Install Globally Into Your Home Directory
+```bash
+b2a-install --tool antigravity --global   # -> ~/.gemini/GEMINI.md + ~/.gemini/antigravity/{rules,skills,hooks}
+b2a-install --tool claude-code --global   # -> ~/.claude/{CLAUDE.md,commands,agents}
+b2a-install --tool codex       --global   # -> ~/.codex/AGENTS.md
+```
+
+---
+
 ## How to Call the Entry Point (Terminal, Claude Code, Antigravity/Gemini & Codex)
 
 Whether you are working directly in a terminal or inside a coding agent session, start every new business problem through the **Business-Problem-to-Harness Wizard**. It interviews you about the problem, queries the **Live Foundation MCP Directory**, selects the architecture & agents, maps when to build stakeholder buy-in artifacts/webpages, and stamps out the complete governed repository (including CI, 4-suite evals, and synced harnesses).

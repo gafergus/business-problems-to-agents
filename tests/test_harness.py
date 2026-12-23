@@ -12,6 +12,7 @@ from b2a.directory_maker import create_project_directory
 from b2a.evals_maker import create_eval_suite
 from b2a.harness_compiler import compile_all_harnesses
 from b2a.harness_validator import ProblemProfile, recommend_architecture, validate_agent_harness
+from b2a.install_harness import install_harness
 from b2a.mcp_registry import search_mcp_directory, sync_mcp_registry
 from b2a.memory_store import LongTermMemoryStore
 from b2a.web_app import app
@@ -72,6 +73,21 @@ def test_mcp_registry_sync_and_search(tmp_path: Path) -> None:
     assert res["total_servers"] >= 8
     hits = search_mcp_directory(["postgres", "github"], cache_path=cache)
     assert len(hits) >= 2
+
+
+def test_one_command_installer_for_all_tools(tmp_path: Path) -> None:
+    target = tmp_path / "existing-repo"
+    target.mkdir()
+    rep = install_harness(tool="all", target=target, global_install=False, dry_run=False)
+    assert rep["files_installed"] >= 20
+    assert (target / "GEMINI.md").exists()
+    assert (target / ".agent/skills/business-problem-wizard/SKILL.md").exists()
+    assert (target / "CLAUDE.md").exists()
+    assert (target / ".claude/commands/start-business-problem.md").exists()
+    assert (target / ".claude/agents/adversarial-reviewer.md").exists()
+    assert (target / "AGENTS.md").exists()
+    assert (target / "codex_verify.sh").exists()
+    assert (target / "start_problem.sh").exists()
 
 
 def test_directory_maker_and_evals_maker_end_to_end(tmp_path: Path) -> None:
