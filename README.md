@@ -67,18 +67,20 @@ pip install "git+https://github.com/gafergus/business-problems-to-agents.git"
 # (Or locally: git clone https://github.com/gafergus/business-problems-to-agents.git && cd business-problems-to-agents && pip install -e .)
 ```
 
-### Option A: Install Into Any Project Repo (Recommended — Team-Shared)
+### Option A: Safe Install Into Any Existing Repo (Never Messes Up Existing Harnesses)
 ```bash
-# Install ALL three harnesses (Antigravity/Gemini + Claude Code + Codex) into your project:
+# Default (--mode skip): adds ONLY missing harness files; existing GEMINI.md/CLAUDE.md/AGENTS.md stay untouched
 b2a-install --tool all --target /path/to/your-repo
 
-# Or install for a single tool only:
-b2a-install --tool antigravity --target /path/to/your-repo   # -> GEMINI.md, .agent/{rules,skills,hooks}, mcp_config.json
-b2a-install --tool claude-code --target /path/to/your-repo   # -> CLAUDE.md, .claude/{settings.json,commands,agents}
-b2a-install --tool codex       --target /path/to/your-repo   # -> AGENTS.md, codex_verify.sh, start_problem.sh
+# Safe non-destructive merge (--mode merge): backs up to .harness-backup/, appends idempotent marker
+# blocks to existing Markdown files, and deep-merges JSON hooks/MCPs without deleting your settings
+b2a-install --tool all --target /path/to/your-repo --mode merge
 
-# Preview what will be copied first (zero writes):
-b2a-install --tool all --target /path/to/your-repo --dry-run
+# Use your existing harness untouched (--mode adopt): inspects what you already have with zero writes
+b2a-install --tool all --target /path/to/your-repo --mode adopt
+
+# Preview any mode first with zero writes:
+b2a-install --tool all --target /path/to/your-repo --mode merge --dry-run
 ```
 
 ### Option B: Install Globally Into Your Home Directory

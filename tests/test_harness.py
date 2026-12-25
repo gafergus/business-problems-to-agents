@@ -88,6 +88,46 @@ def test_one_command_installer_for_all_tools(tmp_path: Path) -> None:
     assert (target / "AGENTS.md").exists()
     assert (target / "codex_verify.sh").exists()
     assert (target / "start_problem.sh").exists()
+    assert (target / "harnesses/templates/CONTRACT.yaml").exists()
+
+
+def test_safe_non_destructive_skip_merge_and_adopt(tmp_path: Path) -> None:
+    import json as _json
+
+    (tmp_path / "CLAUDE.md").write_text("# My Existing Project Rules\nDo not delete this line.\n", encoding="utf-8")
+    (tmp_path / ".claude").mkdir(parents=True)
+    (tmp_path / ".claude/settings.json").write_text(
+        '{"customUserSetting": true, "permissions": {"deny": ["Read(**/secrets/**)"]}}\n',
+        encoding="utf-8",
+    )
+
+    # 1. ADOPT mode: keeps existing harness completely untouched
+    adopted = install_harness(tool="claude-code", target=tmp_path, mode="adopt")
+    assert adopted["existing_harness"]["has_existing_harness"] is True
+    assert adopted["files_installed"] == 0
+    assert (tmp_path / "CLAUDE.md").read_text(encoding="utf-8").startswith("# My Existing Project Rules")
+
+    # 2. SKIP mode (default): skips existing files, installs only missing ones
+    skipped = install_harness(tool="claude-code", target=tmp_path, mode="skip")
+    assert skipped["files_skipped"] >= 2
+    assert "Do not delete this line." in (tmp_path / "CLAUDE.md").read_text(encoding="utf-8")
+    assert "BEGIN:HARNESS-ENGINEERING-V3" not in (tmp_path / "CLAUDE.md").read_text(encoding="utf-8")
+
+    # 3. MERGE mode: backs up existing files, adds idempotent marker block & deep-merges JSON
+    merged = install_harness(tool="claude-code", target=tmp_path, mode="merge")
+    assert merged["files_merged"] >= 2
+    assert merged["backups_created"] >= 2
+    claude_txt = (tmp_path / "CLAUDE.md").read_text(encoding="utf-8")
+    assert "Do not delete this line." in claude_txt
+    assert "BEGIN:HARNESS-ENGINEERING-V3" in claude_txt
+    merged_json = _json.loads((tmp_path / ".claude/settings.json").read_text(encoding="utf-8"))
+    assert merged_json["customUserSetting"] is True
+    assert "Read(**/secrets/**)" in merged_json["permissions"]["deny"]
+    assert "Read(**/.env)" in merged_json["permissions"]["deny"]
+
+    # Re-running merge is idempotent (exactly 1 managed block)
+    install_harness(tool="claude-code", target=tmp_path, mode="merge")
+    assert (tmp_path / "CLAUDE.md").read_text(encoding="utf-8").count("BEGIN:HARNESS-ENGINEERING-V3") == 1
 
 
 def test_directory_maker_and_evals_maker_end_to_end(tmp_path: Path) -> None:
