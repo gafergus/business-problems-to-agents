@@ -42,7 +42,7 @@ def test_agent_harnesses_complete() -> None:
     res = validate_agent_harness(Path("."))
     assert res["all_passed"] is True
     assert res["checks"]["semantic_parity_with_harness_yaml"] is True
-    assert res["passed"] == res["total"] == 38
+    assert res["passed"] == res["total"] == 42
 
 
 def test_wizard_entry_point_end_to_end(tmp_path: Path) -> None:

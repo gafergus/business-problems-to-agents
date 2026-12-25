@@ -1,4 +1,4 @@
-<!-- COMPILED FROM config/harness.yaml (hash=8192eca1a412c035) -->
+<!-- COMPILED FROM config/harness.yaml (hash=ff730228e55f88ea) -->
 # Scoped Rules: `src/`
 
 - Pure business logic must be deterministic, typed, and unit-tested; zero unredacted PII in logs.

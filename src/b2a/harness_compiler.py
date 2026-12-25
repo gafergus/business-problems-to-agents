@@ -32,8 +32,12 @@ def load_harness_spec(path: Path = Path("config/harness.yaml")) -> tuple[dict[st
 def _render_rules_markdown(title: str, spec: dict[str, Any], spec_hash: str) -> str:
     never_lines = "\n".join(f"- {item}" for item in spec["never_do"])
     ask_lines = "\n".join(f"- {item}" for item in spec["ask_before_acting"])
+    term_lines = "\n".join(f"- {item}" for item in spec.get("terminal_states", []))
     verify_cmds = " && ".join(spec["mandatory_verification_commands"])
     b = spec["budgets"]
+    tfe = spec.get("tool_failure_envelope", {})
+    rec = spec.get("reconciliation_protocol", {})
+    ap = spec.get("approval_packet_schema", {})
     sub_rows = "\n".join(
         f"| `{s['name']}` | `{s['access']}` | {s['role']} |"
         for s in spec["subagents"]
@@ -43,23 +47,38 @@ def _render_rules_markdown(title: str, spec: dict[str, Any], spec_hash: str) -> 
 
 > **Philosophy:** {spec['project_philosophy']}
 
+## Task Contract & Distinct Terminal States (v3.0)
+- Separate immutable requirements/constraints from mutable `working_hypotheses` in `harnesses/templates/CONTRACT.yaml`.
+- Maintain durable `TASK_STATE.yaml` (`confirmed`, **`rejected` hypotheses with evidence**, `next`, `unverified`) separately from long-term memory (which carries `scope`, `provenance`, and `expires_at` TTL).
+- Never report incomplete work as finished; emit one explicit terminal state:
+{term_lines}
+
 ## Budgets & Anti-Doom-Loop Guardrails
 - **Max tool calls per task:** `{b['max_tool_calls_per_task']}`
 - **Anti-doom-loop rule:** After `{b['max_consecutive_test_failures_before_rca']}` consecutive test failures, STOP patching and run root-cause analysis (`debugging-root-cause` skill).
 - **Online agent step budget:** `{b['max_agent_steps_online']}` | **Max run cost:** `${b['max_token_cost_usd_per_run']:.2f}`
+- **Tool failure taxonomy:** Distinguish `{", ".join(tfe.get("statuses", []))}` — {tfe.get("rule", "")}
 
 ## Never Do (Hard Invariants)
 {never_lines}
 
-## Ask Before Acting (Human-Gated Boundaries)
+## Ask Before Acting & Approval Packets (Human-Gated Boundaries)
 {ask_lines}
+- **Required Approval Packet fields:** `{", ".join(ap.get("required_fields", []))}` — {ap.get("rule", "")}
 
-## Subagent Isolation Contracts
+## Reconciliation Recovery & Artifact-Bound Verification
+- **External action states:** `{" -> ".join(rec.get("external_action_states", []))}`
+- **Rule:** {rec.get("rule", "")}
+
+## Subagent Isolation, Compact Handoffs & Partial Returns
 | Subagent | Access Tier | Role |
 | :--- | :--- | :--- |
 {sub_rows}
+- Pass compact `HANDOFF_PACKAGE.yaml` (artifacts + criteria, never raw chat logs); return failing units via `REJECTION_RETURN.yaml` to preserve verified code.
+- Before parallelizing, verify zero shared file/DB/browser side effects and declare the branch-combining rule upfront.
 
 ## Shared Reference Sub-Files (Progressive Disclosure)
+- Task Contract & State Templates: `harnesses/templates/CONTRACT.yaml`, `TASK_STATE.yaml`, `HANDOFF_PACKAGE.yaml`, `REJECTION_RETURN.yaml`
 - MCP Provider Directory & Permission Tiers: `harnesses/shared/USEFUL_MCP_SERVERS.md`
 - Long-Term Storage & Memory Architecture: `harnesses/shared/LONG_TERM_STORAGE.md`
 - Stakeholder Buy-In Artifacts & Webpages Timing: `harnesses/shared/BUY_IN_ARTIFACTS_GUIDE.md`

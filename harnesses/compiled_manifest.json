@@ -1,20 +1,20 @@
 {
   "source": "config/harness.yaml",
-  "source_hash": "8192eca1a412c035",
-  "version": "2.0.0",
+  "source_hash": "ff730228e55f88ea",
+  "version": "3.0.0",
   "compiled_files": {
-    "harnesses/gemini/GEMINI.md": "cb95229a51b0538c",
-    "harnesses/claude-code/CLAUDE.md": "387ade807a52174d",
-    "harnesses/codex/AGENTS.md": "befcb3ea69300f1d",
-    "harnesses/antigravity/.agent/rules/eval-first-engineering.md": "16377b56f9b9fc25",
-    "harnesses/claude-code/.claude/agents/researcher.md": "b55c3f59abd42b12",
-    "harnesses/claude-code/.claude/agents/implementer.md": "a1d971e27d088f95",
-    "harnesses/claude-code/.claude/agents/adversarial-reviewer.md": "c3432aeb6d65d80e",
-    "harnesses/claude-code/.claude/agents/eval-runner.md": "1ee9de534dfc47d2",
-    "harnesses/claude-code/.claude/settings.json": "cd228db0d846acca",
-    "harnesses/codex/codex_verify.sh": "0634bb088544d6c9",
-    "harnesses/templates/scoped_rules/src_RULES.md": "c8036966be506ab2",
-    "harnesses/templates/scoped_rules/evals_RULES.md": "06f26e46bee41503",
-    "harnesses/templates/scoped_rules/config_RULES.md": "0f924ca50809ffdd"
+    "harnesses/gemini/GEMINI.md": "dd8eace299500a74",
+    "harnesses/claude-code/CLAUDE.md": "4146085eedfafdeb",
+    "harnesses/codex/AGENTS.md": "b93253faecf2ec0d",
+    "harnesses/antigravity/.agent/rules/eval-first-engineering.md": "23cabdf0d0854a37",
+    "harnesses/claude-code/.claude/agents/researcher.md": "28ab472f34c0c98f",
+    "harnesses/claude-code/.claude/agents/implementer.md": "81e8b50d79e625a9",
+    "harnesses/claude-code/.claude/agents/adversarial-reviewer.md": "58dbfee2f67ce863",
+    "harnesses/claude-code/.claude/agents/eval-runner.md": "07bd361ffe8b9703",
+    "harnesses/claude-code/.claude/settings.json": "48205381a4a7b2d3",
+    "harnesses/codex/codex_verify.sh": "b17f049dc3bbce04",
+    "harnesses/templates/scoped_rules/src_RULES.md": "6ab9b960dd0cb60b",
+    "harnesses/templates/scoped_rules/evals_RULES.md": "15cd540c079de913",
+    "harnesses/templates/scoped_rules/config_RULES.md": "d188aad3a5bed1f3"
   }
 }

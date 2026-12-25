@@ -1,4 +1,4 @@
-<!-- COMPILED FROM config/harness.yaml (hash=8192eca1a412c035) -->
+<!-- COMPILED FROM config/harness.yaml (hash=ff730228e55f88ea) -->
 ---
 name: eval-runner
 description: Independent evaluation & regression gate executor

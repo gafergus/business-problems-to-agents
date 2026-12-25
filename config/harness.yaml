@@ -2,8 +2,36 @@
 # Run `make compile-harness` to generate synced GEMINI.md, CLAUDE.md, AGENTS.md,
 # .agent/rules, .agent/hooks, .claude/settings.json, .claude/agents/, and codex_verify.sh.
 
-version: "2.0.0"
-project_philosophy: "Eval-first, deterministic defense-in-depth, zero unverified claims, full auditability."
+version: "3.0.0"
+project_philosophy: "Eval-first, contract-driven, observable harness with deterministic defense-in-depth, reconciliation recovery, and full auditability."
+
+terminal_states:
+  - "SUCCESS: All acceptance criteria verified on current artifact SHA."
+  - "BLOCKED: External dependency, missing credential, or requirement conflict requires human decision."
+  - "BUDGET_EXHAUSTED: Tool-call, step, or cost budget reached before acceptance."
+  - "STALLED: Consecutive attempts produced no new evidence or progress; requires RCA."
+
+tool_failure_envelope:
+  statuses: ["pass", "application_failure", "environment_failure", "policy_block"]
+  required_fields: ["status", "step", "reason", "checks_executed", "log_ref"]
+  rule: "Never rewrite application code in response to an environment_failure (e.g., missing port/DB); keep full logs in log_ref outside context."
+
+reconciliation_protocol:
+  external_action_states: ["Planned", "Submitted", "Outcome_Unknown", "Confirmed"]
+  rule: "On timeout or crash in Outcome_Unknown, query the external system via idempotency key or stable ID before retrying; bind every eval pass to verified_commit_sha."
+
+parallelism_gate:
+  checks_before_fanout:
+    - "Verify no two parallel workers modify the same file, database table, or browser session."
+    - "Declare the branch-combining rule upfront (all_required | optional_branch | timeout_fallback)."
+
+approval_packet_schema:
+  required_fields: ["exact_action", "artifact_sha", "supporting_evidence", "remaining_uncertainty", "rollback_plan"]
+  rule: "Never substitute model confidence for evidence when requesting Tier-2 human approval."
+
+rule_governance:
+  require_justified_by: true
+  periodic_pruning: "Ablate harness rules when upgrading models; prune rules that no longer earn their context cost."
 
 budgets:
   max_tool_calls_per_task: 40

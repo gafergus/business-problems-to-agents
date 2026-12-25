@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# COMPILED FROM config/harness.yaml (hash=8192eca1a412c035)
+# COMPILED FROM config/harness.yaml (hash=ff730228e55f88ea)
 set -euo pipefail
 echo '=== Codex Deterministic Verification Gate ==='
 make test
