@@ -129,6 +129,25 @@ def test_safe_non_destructive_skip_merge_and_adopt(tmp_path: Path) -> None:
     install_harness(tool="claude-code", target=tmp_path, mode="merge")
     assert (tmp_path / "CLAUDE.md").read_text(encoding="utf-8").count("BEGIN:HARNESS-ENGINEERING-V3") == 1
 
+    # 4. Layered + custom "more local" subdirectory tiers
+    layered = install_harness(tool="all", target=tmp_path / "layered-repo", tier="layered", personal_override=True)
+    assert layered["tier"] == "layered"
+    assert (tmp_path / "layered-repo/src/CLAUDE.md").exists()
+    assert (tmp_path / "layered-repo/evals/GEMINI.md").exists()
+    assert (tmp_path / "layered-repo/config/AGENTS.md").exists()
+    assert (tmp_path / "layered-repo/CLAUDE.local.md").exists()
+    assert (tmp_path / "layered-repo/AGENTS.override.md").exists()
+
+    custom_sub = install_harness(
+        tool="all",
+        target=tmp_path / "layered-repo",
+        tier="subdir",
+        subdir="services/payments",
+        subdir_rule="Require idempotency keys on every charge.",
+    )
+    assert custom_sub["files_installed"] == 3
+    assert "idempotency keys" in (tmp_path / "layered-repo/services/payments/AGENTS.md").read_text(encoding="utf-8")
+
 
 def test_directory_maker_and_evals_maker_end_to_end(tmp_path: Path) -> None:
     proj_dir = tmp_path / "claims-triage"

@@ -34,6 +34,7 @@ from typing import Any, Literal
 
 ToolChoice = Literal["antigravity", "claude-code", "codex", "all"]
 InstallMode = Literal["skip", "merge", "adopt", "overwrite"]
+TierChoice = Literal["global", "repo", "subdir", "layered"]
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _BEGIN_MARKER = "<!-- BEGIN:HARNESS-ENGINEERING-V3 -->"
@@ -182,16 +183,101 @@ def _copy_item(
         _install_file(src, dst, mode, dry_run, backup_root, base_dir, report)
 
 
+def _render_subdir_rule_md(tool_file: str, subdir_rel: str, rule_text: str) -> str:
+    return (
+        f"# Scoped Local Rules ({subdir_rel}/ — {tool_file})\n\n"
+        f"> **Tier:** Subdirectory (More Local) — extends and overrides repo-root rules when editing `{subdir_rel}/`.\n\n"
+        f"## Directory Invariants\n"
+        f"- {rule_text}\n"
+        f"- Keep diffs strictly scoped to `{subdir_rel}/` unless `CONTRACT.yaml` explicitly authorizes cross-directory edits.\n"
+        f"- Run relevant unit tests and zero-model checks before handing off.\n"
+    )
+
+
+def _write_generated_md(
+    dst: Path,
+    content: str,
+    mode: InstallMode,
+    dry_run: bool,
+    backup_root: Path,
+    base_dir: Path,
+    report: dict[str, list[str]],
+) -> None:
+    if not dst.exists():
+        report["installed"].append(str(dst))
+        if not dry_run:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(content, encoding="utf-8")
+        return
+    if mode == "skip":
+        report["skipped"].append(str(dst))
+        return
+    if mode == "overwrite":
+        _backup_file(dst, backup_root, base_dir, dry_run, report["backed_up"])
+        report["overwritten"].append(str(dst))
+        if not dry_run:
+            dst.write_text(content, encoding="utf-8")
+        return
+    if mode == "merge":
+        _backup_file(dst, backup_root, base_dir, dry_run, report["backed_up"])
+        report["merged"].append(str(dst))
+        if not dry_run:
+            dst.write_text(_merge_markdown(dst.read_text(encoding="utf-8"), content), encoding="utf-8")
+
+
+def _install_subdir_tier(
+    dest: Path,
+    tools: list[str],
+    mode: InstallMode,
+    dry_run: bool,
+    backup_root: Path,
+    report: dict[str, list[str]],
+    custom_subdir: str | None = None,
+    custom_rule: str | None = None,
+) -> None:
+    import yaml
+
+    tool_files = []
+    if "antigravity" in tools:
+        tool_files.append("GEMINI.md")
+    if "claude-code" in tools:
+        tool_files.append("CLAUDE.md")
+    if "codex" in tools:
+        tool_files.append("AGENTS.md")
+
+    if custom_subdir:
+        rule_map = {
+            custom_subdir.strip("/"): custom_rule
+            or f"Enforce strict typed contracts, zero PII in logs, and targeted regression tests inside `{custom_subdir}`."
+        }
+    else:
+        spec_path = dest / "config/harness.yaml"
+        if not spec_path.exists():
+            spec_path = _REPO_ROOT / "config/harness.yaml"
+        spec = yaml.safe_load(spec_path.read_text(encoding="utf-8")) or {}
+        rule_map = spec.get("scoped_rules", {})
+
+    for subdir_rel, rule_text in rule_map.items():
+        for fname in tool_files:
+            md = _render_subdir_rule_md(fname, subdir_rel, str(rule_text))
+            _write_generated_md(dest / subdir_rel / fname, md, mode, dry_run, backup_root, dest, report)
+
+
 def install_harness(
     tool: ToolChoice = "all",
     target: Path | None = None,
     global_install: bool = False,
     dry_run: bool = False,
     mode: InstallMode = "skip",
+    tier: TierChoice = "repo",
+    subdir: str | None = None,
+    subdir_rule: str | None = None,
+    personal_override: bool = False,
 ) -> dict[str, Any]:
-    """Install, safely merge, or adopt Production Agent Harnesses without breaking existing setups."""
+    """Install, safely merge, or adopt Production Agent Harnesses across Global, Repo, and Subdir tiers."""
     tools = ["antigravity", "claude-code", "codex"] if tool == "all" else [tool]
-    base_dir = Path.home() if global_install else (target or Path(".")).resolve()
+    effective_tier: TierChoice = "global" if (global_install and tier == "repo") else tier
+    base_dir = Path.home() if effective_tier == "global" else (target or Path(".")).resolve()
     ts = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup_root = base_dir / ".harness-backup" / ts
 
@@ -205,7 +291,6 @@ def install_harness(
     }
 
     if mode == "adopt":
-        # Respect existing harness completely; write zero overwrites, optionally log adoption inventory
         adopt_manifest = {
             "mode": "adopt",
             "adopted_at_utc": ts,
@@ -218,8 +303,9 @@ def install_harness(
         }
         return {
             "tool": tool,
+            "tier": effective_tier,
             "mode": mode,
-            "scope": "global" if global_install else str(base_dir),
+            "scope": "global" if effective_tier == "global" else str(base_dir),
             "dry_run": dry_run,
             "existing_harness": existing,
             "files_installed": 0,
@@ -229,7 +315,7 @@ def install_harness(
             "adopt_report": adopt_manifest,
         }
 
-    if global_install:
+    if effective_tier == "global" or (effective_tier == "layered" and global_install):
         home = Path.home()
         if "antigravity" in tools:
             _copy_item(_REPO_ROOT / "harnesses/gemini/GEMINI.md", home / ".gemini/GEMINI.md", mode, dry_run, backup_root, home, report)
@@ -242,8 +328,9 @@ def install_harness(
             _copy_item(_REPO_ROOT / "harnesses/claude-code/.claude/agents", home / ".claude/agents", mode, dry_run, backup_root, home, report)
         if "codex" in tools:
             _copy_item(_REPO_ROOT / "harnesses/codex/AGENTS.md", home / ".codex/AGENTS.md", mode, dry_run, backup_root, home, report)
-    else:
-        dest = base_dir
+
+    if effective_tier in ("repo", "layered"):
+        dest = (target or Path(".")).resolve()
         if "antigravity" in tools:
             _copy_item(_REPO_ROOT / "harnesses/gemini/GEMINI.md", dest / "GEMINI.md", mode, dry_run, backup_root, dest, report)
             _copy_item(_REPO_ROOT / "harnesses/antigravity/.agent", dest / ".agent", mode, dry_run, backup_root, dest, report)
@@ -255,16 +342,33 @@ def install_harness(
             _copy_item(_REPO_ROOT / "harnesses/codex/AGENTS.md", dest / "AGENTS.md", mode, dry_run, backup_root, dest, report)
             _copy_item(_REPO_ROOT / "harnesses/codex/codex_verify.sh", dest / "codex_verify.sh", mode, dry_run, backup_root, dest, report)
             _copy_item(_REPO_ROOT / "harnesses/codex/start_problem.sh", dest / "start_problem.sh", mode, dry_run, backup_root, dest, report)
-        # Always include shared reference sub-files, v3.0 templates & single-source harness.yaml
         _copy_item(_REPO_ROOT / "config/harness.yaml", dest / "config/harness.yaml", mode, dry_run, backup_root, dest, report)
         _copy_item(_REPO_ROOT / "harnesses/shared", dest / "harnesses/shared", mode, dry_run, backup_root, dest, report)
         _copy_item(_REPO_ROOT / "harnesses/templates", dest / "harnesses/templates", mode, dry_run, backup_root, dest, report)
+        if personal_override:
+            if "claude-code" in tools:
+                _write_generated_md(
+                    dest / "CLAUDE.local.md",
+                    "# Personal Local Overrides (Gitignored)\n- Add local sandbox URLs or personal developer overrides here.\n",
+                    mode, dry_run, backup_root, dest, report,
+                )
+            if "codex" in tools:
+                _write_generated_md(
+                    dest / "AGENTS.override.md",
+                    "# Personal Local Overrides (Gitignored)\n- Local developer overrides for OpenAI Codex; takes precedence over AGENTS.md.\n",
+                    mode, dry_run, backup_root, dest, report,
+                )
+
+    if effective_tier in ("subdir", "layered"):
+        dest = (target or Path(".")).resolve()
+        _install_subdir_tier(dest, tools, mode, dry_run, backup_root, report, custom_subdir=subdir, custom_rule=subdir_rule)
 
     all_touched = report["installed"] + report["merged"] + report["overwritten"]
     return {
         "tool": tool,
+        "tier": effective_tier,
         "mode": mode,
-        "scope": "global" if global_install else str(base_dir),
+        "scope": "global" if effective_tier == "global" else str((target or Path(".")).resolve()),
         "dry_run": dry_run,
         "existing_harness": existing,
         "files_installed": len(report["installed"]),
@@ -279,15 +383,19 @@ def install_harness(
 
 def main() -> None:
     p = argparse.ArgumentParser(
-        description="Safely install, merge, or adopt Production Agent Harnesses into Antigravity, Claude Code, and Codex."
+        description="Safely install, merge, or adopt Production Agent Harnesses across Global, Repo, and Subdir tiers."
     )
     p.add_argument("--tool", choices=["antigravity", "claude-code", "codex", "all"], default="all")
-    p.add_argument("--target", type=Path, default=Path("."), help="Target project repo directory (ignored if --global).")
+    p.add_argument("--target", type=Path, default=Path("."), help="Target project repo directory (ignored if --tier global).")
+    p.add_argument("--tier", choices=["global", "repo", "subdir", "layered"], default="repo", help="Precedence tier: global (~), repo (<repo>/), subdir (<repo>/<subdir>/), or layered (repo + all scoped subdirs).")
+    p.add_argument("--subdir", type=str, default=None, help="Custom subdirectory path for --tier subdir (e.g. services/payments).")
+    p.add_argument("--subdir-rule", type=str, default=None, help="Custom invariant rule text for --subdir.")
+    p.add_argument("--personal-override", action="store_true", help="Also scaffold gitignored CLAUDE.local.md / AGENTS.override.md.")
     p.add_argument(
         "--mode",
         choices=["skip", "merge", "adopt", "overwrite"],
         default="skip",
-        help="Conflict handling: skip (default, never overwrite), merge (safe marker/JSON merge + backup), adopt (keep existing harness untouched), overwrite (backup + replace).",
+        help="Conflict handling: skip (default), merge (safe marker/JSON merge + backup), adopt (keep existing untouched), overwrite (backup + replace).",
     )
     p.add_argument("--global", dest="global_install", action="store_true", help="Install into user home (~/.gemini, ~/.claude, ~/.codex).")
     p.add_argument("--dry-run", action="store_true", help="Preview actions without writing.")
@@ -299,6 +407,10 @@ def main() -> None:
         global_install=args.global_install,
         dry_run=args.dry_run,
         mode=args.mode,
+        tier=args.tier,
+        subdir=args.subdir,
+        subdir_rule=args.subdir_rule,
+        personal_override=args.personal_override,
     )
     print(json.dumps(report, indent=2))
 
