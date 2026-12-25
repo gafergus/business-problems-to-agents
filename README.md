@@ -83,12 +83,22 @@ b2a-install --tool all --target /path/to/your-repo --mode adopt
 b2a-install --tool all --target /path/to/your-repo --mode merge --dry-run
 ```
 
-### Option B: Install Globally Into Your Home Directory
+### Option B: Full 3-Tier Layered & Subdirectory ("More Local") Installs
+All three tools support layered precedence (**System/Enterprise → User Global `~/` → Repo Local `<repo>/` → Subdirectory `<repo>/<subdir>/`**):
+
 ```bash
-b2a-install --tool antigravity --global   # -> ~/.gemini/GEMINI.md + ~/.gemini/antigravity/{rules,skills,hooks}
-b2a-install --tool claude-code --global   # -> ~/.claude/{CLAUDE.md,commands,agents}
-b2a-install --tool codex       --global   # -> ~/.codex/AGENTS.md
+# Tier 1 — User Global (~/.gemini, ~/.claude, ~/.codex)
+b2a-install --tool all --tier global --mode merge
+
+# Tier 2 + 3 — Layered (Repo Local + src/, evals/, config/ subdirs + gitignored CLAUDE.local.md / AGENTS.override.md)
+b2a-install --tool all --target /path/to/your-repo --tier layered --personal-override --mode merge
+
+# Tier 3 — Custom "More Local" subdirectory rule
+b2a-install --tool all --target /path/to/your-repo --tier subdir --subdir services/payments \
+  --subdir-rule "Never log raw PAN/CVV; require idempotency keys on all charges."
 ```
+
+> Want *only* the standalone lightweight harness installer without the architecture scorer or notebooks? Use **[`gafergus/agent-harness-kit`](https://github.com/gafergus/agent-harness-kit)** (`harness-kit`).
 
 ---
 
@@ -113,9 +123,11 @@ Whether you are working directly in a terminal or inside a coding agent session,
 Edit rules, anti-doom-loop budgets (`max_consecutive_test_failures_before_rca: 3`), Tier 0/1/2 permissions, subagent isolation contracts, and hooks **once** in [`config/harness.yaml`](config/harness.yaml), then compile synced outputs for all four tools:
 
 ```bash
-make compile-harness       # Compiles 13 synced files + harnesses/compiled_manifest.json
-make validate-harnesses    # Runs the 38-check Harness Doctor (including SHA-256 semantic parity)
+make compile-harness       # Compiles 13 synced v3.0 files + harnesses/compiled_manifest.json
+make validate-harnesses    # Runs the 42-check Harness Doctor (including SHA-256 semantic parity & v3.0 templates)
 ```
+
+> **v3.0 Harness Engineering Upgrades:** Includes machine-readable [`CONTRACT.yaml`](harnesses/templates/CONTRACT.yaml) (requirements vs. hypotheses + 4 explicit terminal states: `SUCCESS | BLOCKED | BUDGET_EXHAUSTED | STALLED`), [`TASK_STATE.yaml`](harnesses/templates/TASK_STATE.yaml) (tracks **rejected hypotheses + evidence**), [`HANDOFF_PACKAGE.yaml`](harnesses/templates/HANDOFF_PACKAGE.yaml), [`REJECTION_RETURN.yaml`](harnesses/templates/REJECTION_RETURN.yaml), structured tool-failure taxonomy (`environment_failure` vs. `application_failure`), Tier-2 reconciliation recovery, Approval Packets, rule provenance/pruning, and `scope` / `provenance` / `expires_at` TTL in [`memory_store.py`](src/b2a/memory_store.py).
 
 ### 2. Live Official Foundation MCP Directory Sync
 Pull the latest servers live from the official Model Context Protocol Registry (`https://registry.modelcontextprotocol.io/v0/servers`), merge with curated foundation servers, and assign Tier 0 (Read-Only) / Tier 1 (Scoped Local Write) / Tier 2 (Human-Gated) classifications:
